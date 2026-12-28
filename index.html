@@ -67,6 +67,7 @@ h2{margin:0;font-size:20px;line-height:1.2}
 dialog{border:0;border-radius:16px;background:var(--ink);color:#12313b;padding:20px;width:min(340px,90vw)}dialog::backdrop{background:#04222bcc}
 dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:10px;background:#183d4a;color:#ece4d0}dialog button:last-child{background:none;color:#12313b}
 @media(max-width:700px){main{padding:6px}#stage{margin:0 -6px;border-radius:0}#toast{font-size:18px;padding:6px 12px}#players,#hand{gap:5px}#dev{gap:4px}#dev #draw{padding:2px 6px}}
+@media(max-width:380px){.pl b{font-size:12px;gap:1px;letter-spacing:-.2px}.pl{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 #new{width:min(400px,95vw);padding:16px;max-height:94vh;overflow:auto}#new h2{margin:0 0 8px}#new button{margin:0;width:auto;min-height:44px;padding:4px 14px;background:#183d4a;color:#ece4d0;display:inline-block}
 #new .row,#seats label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:16px;line-height:1.25}#new select,#new input:not([type=checkbox]){font:inherit;color:#12313b;background:#f0eadb;border:2px solid #183d4a;border-radius:10px;min-height:44px;padding:4px 10px;min-width:0}
@@ -81,7 +82,7 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <h1>Hammadde haritası</h1>
 <div id="game"><div id="top"><section id="bank" aria-labelledby="bankh"><h2 id="bankh"></h2><div id="kinds"></div></section><button id="logb" aria-label="Oyun günlüğü"></button><button id="help" aria-label="Yardım">?</button><button id="mix" aria-label="Yeni oyun"></button></div>
 <div id="players"></div>
-<div id="stage"><svg id="map" viewBox="-428 -446 856 892" role="group"></svg><div id="link" role="status" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div></div>
+<div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div></div>
 <div id="hand" role="group" aria-label="Malzemelerin"></div>
 <div id="turn"><h2 id="who"></h2><b id="clock" role="timer" hidden></b><p id="msg"></p><button id="undo" aria-label="Geri al"></button><div id="dice" role="img"></div><button id="roll" aria-label="Zar at"></button><button id="next" aria-label="Sırayı geçir"></button></div>
 <div id="dev" role="group" aria-label="Gizli tarifler"></div></div>
@@ -380,7 +381,7 @@ const nearest=e=>{
   const m=$('map').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
   return [...$('map').querySelectorAll('.spot')].map(g=>{const c=g.transform.baseVal[0].matrix;return [Math.hypot(c.e-q.x,c.f-q.y),g]}).sort((a,b)=>a[0]-b[0])[0][1]};
 const port=(e,i)=>{
-  const n=VERTS[EDGES[e].find(v=>NOTCH[v]===2)],ts=CORNERS.flatMap((c,j)=>c.some(v=>VERTS[v]===n)?[CENTER[j]]:[]),ox=n.x-(ts[0].x+ts[1].x)/2,oy=n.y-(ts[0].y+ts[1].y)/2,ol=Math.hypot(ox,oy),x=n.x+ox/ol*46,y=n.y+oy/ol*60,v=EDGES[e].find(v=>st.towns[v]),own=st.towns[v],thief=st.thief===portTile(i),k=!thief&&st.conv[v]||st.ports[i],t=KINDS[k];
+  const n=VERTS[EDGES[e].find(v=>NOTCH[v]===2)],ts=CORNERS.flatMap((c,j)=>c.some(v=>VERTS[v]===n)?[CENTER[j]]:[]),ox=n.x-(ts[0].x+ts[1].x)/2,oy=n.y-(ts[0].y+ts[1].y)/2,ol=Math.hypot(ox,oy),x=n.x+ox/ol*70,y=n.y+oy/ol*86,v=EDGES[e].find(v=>st.towns[v]),own=st.towns[v],thief=st.thief===portTile(i),k=!thief&&st.conv[v]||st.ports[i],t=KINDS[k];
   const home=st.board[portTile(i)],extra=own?.t==='tower'&&!thief&&st.ports[i]!=='*'&&home!=='X'&&home!==k?KINDS[home]:null;
   const shut=own?.t==='house'&&thief,one=own?.t==='tower'&&!thief&&home===st.ports[i];
   return `<g class="port">${EDGES[e].map(v=>`<path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#5b3a1c" stroke-width="11"/><path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#a98357" stroke-width="11" stroke-dasharray="7 3"/>`).join('')}
@@ -595,11 +596,11 @@ $('map').onclick=e=>{if(!dragged)place(e)};
 $('map').addEventListener('touchend',e=>{e.preventDefault();const t=e.changedTouches[0];if(!dragged&&!e.touches.length)place({target:e.target,detail:1,clientX:t.clientX,clientY:t.clientY})},{passive:false});
 // Yakınlaştırma: iki parmak, fare tekeri veya düğmeler. Yakınken tek parmak haritayı kaydırır.
 const ZMAX=4,ZMIN=.5,view={z:1,x:0,y:0},fingers=new Map();let dragged=false;
-const unit=(z=view.z)=>{const r=$('map').getBoundingClientRect();return {r,u:Math.max(856/r.width,892/r.height)/z}};
+const unit=(z=view.z)=>{const r=$('map').getBoundingClientRect();return {r,u:Math.max(912/r.width,900/r.height)/z}};
 const look=()=>{
   const {r,u}=unit(),lim=(v,half,size)=>{const m=Math.max(0,half-size*u/2);return Math.max(-m,Math.min(m,v))};
-  view.x=lim(view.x,428,r.width);view.y=lim(view.y,446,r.height);
-  const w=856/view.z,h=892/view.z;$('map').setAttribute('viewBox',`${view.x-w/2} ${view.y-h/2} ${w} ${h}`);
+  view.x=lim(view.x,456,r.width);view.y=lim(view.y,450,r.height);
+  const w=912/view.z,h=900/view.z;$('map').setAttribute('viewBox',`${view.x-w/2} ${view.y-h/2} ${w} ${h}`);
   $('zin').disabled=view.z>=ZMAX;$('zout').disabled=view.z<=ZMIN};
 const zoomAt=(k,cx,cy)=>{ // (cx, cy) altındaki nokta yerinde kalır
   const {r,u}=unit(),dx=cx-r.x-r.width/2,dy=cy-r.y-r.height/2,px=view.x+dx*u,py=view.y+dy*u;
