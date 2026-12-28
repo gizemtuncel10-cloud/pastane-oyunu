@@ -82,11 +82,18 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 #cast div{display:flex;gap:18px}#cast svg{width:84px;height:84px;display:block}#cast b{background:var(--c);color:var(--t);border-radius:12px;padding:3px 16px;font-size:26px;line-height:1.3;white-space:nowrap}
 .tumble svg{animation:tumble .4s linear infinite}.tumble svg+svg{animation-direction:reverse;animation-duration:.46s}@keyframes tumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(90deg) translateY(-9px)}50%{transform:rotate(180deg) translateY(0)}75%{transform:rotate(270deg) translateY(9px)}100%{transform:rotate(360deg) translateY(0)}}
 .rolling .lit,.rolling #dice,.rolling #msg,.rolling .pick{visibility:hidden}
+#trade{width:min(400px,95vw);padding:14px;max-height:94vh;overflow:auto}#trade h2{margin:0 0 4px}#trade h3{margin:8px 0 4px;font-size:15px}.goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.goods div{display:grid;justify-items:center;border-radius:10px;padding:3px;text-align:center;background:#dcd3bd}.goods .has{background:#b9c9c4;outline:2px solid #183d4a}.goods small{font-size:12px;line-height:1.15}
+#trade .goods button{margin:0;width:100%;background:none;color:#12313b;padding:2px 0;min-height:62px;display:grid;justify-items:center;line-height:1.1;font-size:20px;opacity:1}#trade .goods .less{min-height:36px;font-size:24px;background:#183d4a;color:#ece4d0;border-radius:8px;margin-top:3px}#trade .goods .less:disabled{opacity:.2}
+#dealnote{margin:8px 0;font-size:15px;line-height:1.3;min-height:20px}.ans{display:flex;gap:6px;align-items:center}.ans span{flex:1}#trade .ans button,#offer button{margin:0;flex:1;width:auto;display:flex;gap:5px;align-items:center;justify-content:center;background:#183d4a;color:#ece4d0;font-size:15px;line-height:1.1;padding:4px 8px}#trade #nodeal{margin-top:4px}
+#offer{position:absolute;left:6px;right:6px;bottom:6px;max-width:460px;margin:auto;max-height:calc(100% - 12px);overflow:auto;background:#10222af5;border:3px solid var(--c);border-radius:14px;padding:8px 12px 12px;display:grid;gap:7px;font-size:17px;line-height:1.3}#offer p{margin:0}
+.deal{display:flex;align-items:center;gap:8px}.deal>div{flex:1;background:#234f5e;border-radius:10px;padding:4px 8px}.deal small{display:block;font-size:13px}.who{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px}#offer button{background:#345764}#offer .yes{background:#2f6b45}
+.bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#d9b252;transform-origin:left;animation:bar linear forwards}@keyframes bar{to{transform:scaleX(0)}}
 </style></head><body><main>
 <h1>Hammadde haritası</h1>
 <div id="game"><div id="top"><section id="bank" aria-labelledby="bankh"><h2 id="bankh"></h2><div id="kinds"></div></section><button id="logb" aria-label="Oyun günlüğü"></button><button id="help" aria-label="Yardım">?</button><button id="mix" aria-label="Yeni oyun"></button></div>
 <div id="players"></div>
-<div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="cast" aria-hidden="true" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div></div>
+<div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="cast" aria-hidden="true" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div><div id="offer" role="group" aria-label="Takas teklifi" hidden></div></div>
 <div id="hand" role="group" aria-label="Malzemelerin"></div>
 <div id="turn"><h2 id="who"></h2><b id="clock" role="timer" hidden></b><p id="msg"></p><button id="undo" aria-label="Geri al"></button><div id="dice" role="img"></div><button id="roll" aria-label="Zar at"></button><button id="next" aria-label="Sırayı geçir"></button></div>
 <div id="dev" role="group" aria-label="Gizli tarifler"></div></div>
@@ -102,6 +109,7 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <div class="row"><span id="winl">Bitiş puanı</span><span class="stepper" role="group" aria-labelledby="winl"><button id="less" type="button" aria-label="Azalt">−</button><b id="win" aria-live="polite"></b><button id="more" type="button" aria-label="Artır">+</button></span></div>
 <label class="row">2 puanı geçmeyene hırsız atılamaz<input id="shield" type="checkbox"></label></div>
 <button id="start" class="main" type="button">Başlat</button><button id="leave" type="button" hidden>Odadan çık</button><button id="nonew" type="button">Vazgeç</button></dialog>
+<dialog id="trade" aria-labelledby="tradeh"><h2 id="tradeh">Takas</h2><h3>Vereceklerin</h3><div class="goods" id="givers"></div><h3>Alacakların</h3><div class="goods" id="takers"></div><p id="dealnote" role="status"></p><div class="ans"><button id="tobank" type="button"></button><button id="toall" type="button"></button></div><button id="nodeal" type="button">Vazgeç</button></dialog>
 <dialog id="logd" aria-label="Oyun günlüğü"><ol id="log"></ol><button id="nolog">Kapat</button></dialog>
 <dialog id="helpd" aria-labelledby="helph"><h2 id="helph">Ne ne demek?</h2><dl id="helpl"></dl><button id="nohelp">Tamam</button></dialog>
 <script>{
@@ -131,6 +139,7 @@ const BUILD={
 const PORTS=[...RES,'*','*','*','*'];
 const SETUP_GAIN=1; // başlangıçta komşu altıgen başına
 const YIELD={house:1,tower:2};
+const KITCHEN=4,ASK_TIME=5000; // kilerle genel takas oranı; oyunculara sorulan takasın süresi
 const BANK=19; // kasadaki her hammaddeden toplam adet
 const WIN=11,POINTS={house:1,tower:2},BONUS=2,MIN_THIEVES=3,MIN_ROAD=6,HAND_LIMIT=8;
 const DEV={
@@ -183,7 +192,7 @@ let opts={seats:['human','mid','mid','mid'],win:WIN,secs:0,shield:true}; // bir 
 try{const o=JSON.parse(localStorage.getItem(KEY+'-ayar'));if(o?.seats?.length===4)Object.assign(opts,o)}catch{}
 const fresh=(b,n=deal(b),o=opts)=>({bots:o.seats.map(s=>s in LEVELS?s:false),off:o.seats.map(s=>s==='off'),away:[false,false,false,false],names:null,win:o.win,secs:o.secs,shield:o.shield,n:0,log:[],board:b,nums:n,ports:shuffle([...PORTS]),phase:'order',turn:0,rolls:[null,null,null,null],queue:[0,1,2,3].filter(i=>o.seats[i]!=='off'),order:null,
   step:0,last:null,dice:null,rolled:false,thief:b.indexOf('X'),police:null,move:null,conv:{},free:null,discard:[],deck:devDeck(),army:null,longest:null,len:[0,0,0,0],winner:null,played:false,drawn:{},roads:{},towns:{},players:PLAYERS.map(()=>({hand:{A:0,B:0,C:0,D:0,E:0},dev:{},vp:0,thieves:0}))});
-let picked=null,give=null,msg='',past=[],st,net=null,netNote='',due=0,auto=false;
+let picked=null,msg='',past=[],st,net=null,netNote='',due=0,auto=false;
 try{st=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(valid(st?.nums?.filter(n=>n!==null),OLD_NUMS)&&valid(st.board,deck())){ // hırsızsız sürüm: oyun sürer, 6 ve 8'ler değişir
   const n=shuffle([7,7,7,2]);st.nums=st.nums.map(x=>x===6||x===8?n.pop():x);
@@ -234,14 +243,14 @@ const note=(who,turn)=>{
   const text=/^\{[pt]\d\}/.test(msg)?msg:pt(who)+' '+msg,dice=msg.includes(ROLLED)?st.dice:null;st.log.push(...text.split('\n'));
   const plain=/^\{(road|house|tower)\} [^\n]*$/.test(msg);if(net?.playing)net.toast={n:rnd(8),text,who,plain,dice};
   if(!plain||(net?.playing?who!==net.seat:st.bots[who]))toast(text,who,dice)};
-const change=(f,luck)=>{const who=actor(),turn=st.turn,bot=isBot()||auto;past.push(JSON.stringify(st));give=null;msg='';f();stuck();if(checkWin(),st.phase==='over')wide();note(who,turn);if(luck||bot||(net&&st.turn!==turn))past=[];if(past.length>100)past.shift();save();draw()};
+const change=(f,luck)=>{const who=actor(),turn=st.turn,bot=isBot()||auto;past.push(JSON.stringify(st));msg='';f();stuck();if(checkWin(),st.phase==='over')wide();note(who,turn);if(luck||bot||(net&&st.turn!==turn))past=[];if(past.length>100)past.shift();save();draw()};
 const points=p=>Object.values(st.towns).reduce((a,t)=>a+(t.p===p?POINTS[t.t]:0),0)+st.players[p].vp+(st.army===p?BONUS:0)+(st.longest===p?BONUS:0);
 const checkWin=()=>{if(st.phase==='play'&&points(st.turn)>=st.win){st.phase='over';st.winner=st.turn;st.move=st.free=null}};
 const cards=p=>st.players[p].d??Object.values(st.players[p].dev).reduce((a,b)=>a+b,0);
 const total=p=>st.players[p].n??RES.reduce((a,k)=>a+st.players[p].hand[k],0);
 const bank=k=>st.pool?st.pool[k]:Math.max(0,BANK-st.players.reduce((a,p)=>a+p.hand[k],0));
 const me=()=>st.players[st.turn];
-const active=()=>st.phase==='play'&&st.rolled&&!st.move&&!toConvert();
+const active=()=>st.phase==='play'&&st.rolled&&!st.move&&!st.offer&&!toConvert();
 const can=b=>active()&&Object.entries(BUILD[b].cost).every(([k,n])=>me().hand[k]>=n);
 const pay=b=>{for(const [k,n] of Object.entries(BUILD[b].cost))me().hand[k]-=n};
 
@@ -250,16 +259,16 @@ const portTile=i=>SIDES[PORT_EDGES[i]][0].tile;
 // Sırası gelenin 3:1 tezgâhtaki, türü henüz seçilmemiş katlı pastası.
 const toConvert=()=>st.phase==='order'||st.phase==='over'?undefined:Object.keys(st.towns).find(v=>st.towns[v].p===st.turn&&st.towns[v].t==='tower'&&st.ports[portAt(v)]==='*'&&!st.conv[v]);
 // Bir köşedeki yapının limandan sağladığı oranlar: {hammadde: oran}
-const deals=(v,ignoreThief)=>{
+const deals=v=>{
   const i=portAt(v),t=st.towns[v];if(i<0||!t)return {};
   const kind=st.ports[i],home=st.board[portTile(i)];
-  const base=kind==='*'?Object.fromEntries(RES.map(k=>[k,3])):{[kind]:2},thief=st.thief===portTile(i)&&!ignoreThief;
+  const base=kind==='*'?Object.fromEntries(RES.map(k=>[k,3])):{[kind]:2},thief=st.thief===portTile(i);
   if(t.t==='tower'){ // hırsız katlı pastalı tezgâhı kapatamaz, yalnızca bonusunu kaldırır
     if(thief)return base;
     if(kind==='*')return st.conv[v]?{[st.conv[v]]:2}:{};
     return home===kind?{[kind]:1}:home==='X'?base:{...base,[home]:2}}
   return thief?{}:base};
-const rate=(k,ignoreThief,p=st.turn)=>{const r=Object.keys(st.towns).filter(v=>st.towns[v].p===p).map(v=>deals(v,ignoreThief)[k]).filter(Boolean);return r.length?Math.min(...r):null};
+const rate=(k,p=st.turn)=>Math.min(KITCHEN,...Object.keys(st.towns).filter(v=>st.towns[v].p===p).map(v=>deals(v)[k]).filter(Boolean)); // tezgâh yoksa kiler 4:1 verir
 // Yerleşim kuralları: yapılar arasında en az iki kenar; yol ve ev kendi ağına bağlı.
 const beside=v=>Object.values(EDGES).filter(e=>e.includes(v)).map(e=>e[0]===v?e[1]:e[0]);
 const roomy=v=>!st.towns[v]&&!beside(v).some(w=>st.towns[w]);
@@ -268,7 +277,7 @@ const places=b=>b==='road'?Object.keys(EDGES).filter(e=>!(e in st.roads)&&EDGES[
   :b==='house'?Object.keys(VERTS).filter(v=>roomy(v)&&onRoad(v))
   :b==='tower'?Object.keys(st.towns).filter(v=>st.towns[v].p===st.turn&&st.towns[v].t==='house')
   :st.deck.length?[true]:[];
-const canGive=k=>active()&&rate(k)!==null&&me().hand[k]>=rate(k);
+const canGive=k=>active()&&me().hand[k]>=rate(k);
 const list=g=>RES.filter(k=>g[k]).map(k=>`+${g[k]} {${k}}`).join(' ');
 const around=v=>{const g={};CORNERS.forEach((c,i)=>{const k=st.board[i];if(c.includes(v)&&k!=='X')g[k]=(g[k]||0)+SETUP_GAIN});return g};
 // Kasada kalan kadar verir, gerçekten alınanı döndürür.
@@ -325,7 +334,7 @@ const pick=k=>{if(!RES.includes(k))return;
   if(st.move==='mono')change(()=>{let n=0;st.players.forEach((h,p)=>{if(p!==st.turn){n+=h.hand[k];h.hand[k]=0}});me().hand[k]+=n;st.move=null;msg=`{mono} Herkesten ${n} {${k}} topladı`});
   else if(st.move==='invent'&&bank(k))change(()=>{me().hand[k]++;msg=`{invent} Kilerden 1 {${k}} aldı`;if(!--st.free.n||!RES.some(bank))st.move=st.free=null})};
 const moveMan=i=>{if(!targets().includes(i))return;const m=st.move,bot=isBot()||auto,who=st.turn;let drawn=false;
-  past.push(JSON.stringify(st));give=null;st.move=null;
+  past.push(JSON.stringify(st));st.move=null;
   if(m==='police'){const hit=i===st.thief;st.police=i;if(hit)st.thief=blank();msg=`{police} Polisi taşıdı: ${tileTok(i)}${hit?'\n'+HOME:''}`}
   else{
     st.thief=i;msg=`{thief} Hırsızı taşıdı: ${tileTok(i)}`;const vs=victims();
@@ -380,7 +389,7 @@ const spots=()=>{
   if(st.phase==='setup')return toConvert()?'':spotsOf(...setupSpots(),true);
   const type=st.move==='free'?st.free.t:null;
   if(type)return spotsOf(type,places(type));
-  return give?'':['road','house','tower'].filter(can).map(b=>spotsOf(b,places(b))).join('')}; // hammadde yetiyorsa kendiliğinden görünür
+  return ['road','house','tower'].filter(can).map(b=>spotsOf(b,places(b))).join('')}; // hammadde yetiyorsa kendiliğinden görünür
 // Yan yana işaretlerde parmağa en yakın olan seçilir; klavyede odaktaki.
 const nearest=e=>{
   const hit=e.target.closest('.spot');if(!hit||!e.detail)return hit;
@@ -481,6 +490,16 @@ const toast=(t,p,d)=>{ // önce zarlar yuvarlanır, sonra bilgi kutusu çıkar
   const step=()=>{if(run!==showing)return;if(calm||k++>8){face(d[0],d[1],true);$('game').classList.remove('rolling');setTimeout(say,ROLL_TIME-ROLL_SPIN)}
     else{const q=box.querySelector('div');if(!q)face(any(),any());else q.innerHTML=die(any())+die(any());setTimeout(step,ROLL_SPIN/9)}};
   box.innerHTML='';step()};
+let seenOffer={};
+const drawOffer=()=>{const o=st.offer,el=$('offer');el.hidden=!o;if(!o){if(el.innerHTML)el.innerHTML='';return}
+  if(seenOffer.id!==o.id){seenOffer={id:o.id,at:Date.now()};showing++;$('toast').classList.remove('show');$('cast').hidden=true;$('game').classList.remove('rolling')}
+  const mine=net?.playing?[net.seat]:[0,1,2,3].filter(p=>!st.bots[p]&&!st.off[p]),own=mine.includes(st.turn),asked=rivals().filter(p=>mine.includes(p)&&!o.no.includes(p)),you=mine.length===1&&!own;
+  const goods=g=>RES.filter(k=>g[k]).map(k=>`<span class="nb">${g[k]} ${chip(k,30)} ${KINDS[k].name}</span>`).join(' ');
+  el.style.setProperty('--c',PLAYERS[st.turn].color);
+  el.innerHTML=`<p>${token(st.turn,24)} <b>${nm(st.turn)}</b> takas soruyor</p><div class="deal"><div><small>${own&&mine.length===1?'Verirsin':you?'Sana verir':'Verir'}</small>${goods(o.g)}</div>${pic('swap',28)}<div><small>${own&&mine.length===1?'Alırsın':you?'Senden ister':'İster'}</small>${goods(o.w)}</div></div>
+<div class="who">${rivals().map(p=>`<span>${token(p,20)} ${o.no.includes(p)?'Hayır':'Düşünüyor'}</span>`).join('')}</div>
+${asked.map(p=>{const can=owns(p,o.w);return `<div class="ans">${mine.length>1?`<span>${token(p,24)} ${nm(p)}</span>`:''}<button type="button" class="yes" data-p="${p}" data-y="1"${can?'':' disabled'}>${can?'Kabul et':'Malzemen yetmiyor'}</button><button type="button" data-p="${p}" data-y="0">Hayır</button></div>`}).join('')}${own?'<div class="ans"><button type="button">Vazgeç</button></div>':''}
+<i class="bar" style="animation-duration:${ASK_TIME}ms;animation-delay:-${Date.now()-seenOffer.at}ms"></i>`};
 const draw=()=>{
   const focus=document.activeElement?.id,P=PLAYERS[st.turn];
   const sum=st.phase==='play'&&st.rolled?st.dice[0]+st.dice[1]:0;
@@ -503,14 +522,13 @@ const draw=()=>{
   $('dice').setAttribute('aria-label',st.dice?`Zarlar: ${st.dice.join(' ve ')}`:'Zar atılmadı');
   $('roll').hidden=st.phase==='setup'||st.phase==='over'||st.rolled;$('roll').disabled=lock||!!toConvert()||!!st.move;
   $('next').hidden=st.phase!=='play'||!st.rolled;$('next').disabled=lock||!active();
-  $('hand').innerHTML=RES.map(k=>{const r=rate(k,false,seen),n=own.hand[k],no=rate(k,true,seen)?'hırsız var':'tezgâh yok';
-    const text=dis?'bırak':give&&give!==k?(bank(k)?'Bunu al':'kilerde yok'):r?r+':1 takas':no,look=dis?pic('down',16):give&&give!==k?pic(bank(k)?'plus':'no',16):r?r+':1':no==='hırsız var'?pic('thief',18):'',on=lock?0:dis?n:give?give===k||bank(k):canGive(k);
-    return `<button class="step" id="h-${k}" data-k="${k}" aria-pressed="${give===k}"${on?'':' disabled'} aria-label="${KINDS[k].name}: ${n} adet, ${text}">${chip(k,27)}${n}${look?`<small>${look}</small>`:''}</button>`}).join('');
+  $('hand').innerHTML=RES.map(k=>{const r=rate(k,seen),n=own.hand[k],on=lock?0:dis?n:active();
+    return `<button class="step" id="h-${k}" data-k="${k}"${on?'':' disabled'} aria-label="${KINDS[k].name}: ${n} adet, ${dis?'bırak':`takas et, kiler oranı ${r}:1`}">${chip(k,27)}${n}<small>${dis?pic('down',16):r+':1'}</small></button>`}).join('');
   $('dev').innerHTML=`<button id="draw" aria-label="Gizli tarif çek: ${Object.keys(BUILD.card.cost).map(k=>'1 '+KINDS[k].name).join(', ')}"${!lock&&can('card')&&st.deck.length?'':' disabled'}>${pic('card',34)}<span>${Object.keys(BUILD.card.cost).map(k=>chip(k,20)).join('')}</span></button>`+Object.keys(DEV).filter(k=>own.dev[k]).map(k=>`<button id="d-${k}" data-k="${k}"${!lock&&usable(k)?'':' disabled'} aria-label="${DEV[k].name}, ${own.dev[k]} adet. ${!lock&&waiting(k)||DEV[k].help}">${devPic(k,32)}${own.dev[k]>1?`<span class="many">${own.dev[k]}</span>`:''}${!lock&&waiting(k)?`<span class="wait">${pic('wait',15)}</span>`:''}</button>`).join('');
   $('choice').innerHTML=lock?'':st.move==='steal'?victims().map(p=>`<button id="c-${p}" data-p="${p}" style="--c:${PLAYERS[p].color};--t:${PLAYERS[p].text}" aria-label="${nm(p)}">${token(p,32)}${pic('cards',26)}${total(p)}</button>`).join('')
     :toConvert()||st.move==='mono'||st.move==='invent'?RES.map(k=>`<button id="c-${k}" data-k="${k}" style="--c:#183d4a;--t:#ece4d0" aria-label="${KINDS[k].name}"${st.move==='invent'&&!bank(k)?' disabled':''}>${chip(k,34)}${toConvert()?'2:1':''}</button>`).join(''):'';
   const free=st.free?.t,hint=st.phase==='over'?`{trophy} ${points(st.winner)} puanla kazandı`
-    :lock?'Oynuyor':give?`{swap} ${rate(give)} ${KINDS[give].name} ver: ne alacaksın?`:dis?`{bank} ${st.discard[0][1]} malzeme bırak`
+    :lock?'Oynuyor':st.offer?'{swap} Cevap bekleniyor':dis?`{bank} ${st.discard[0][1]} malzeme bırak`
     :st.move==='mono'?'{mono} Toplanacak malzemeyi seç'
     :st.move==='invent'?`{invent} ${st.free.n} malzeme seç`
     :st.move==='free'?`{${free==='road'?'road2':free}} ${free==='road'?st.free.n+' bedava yol koy':free==='house'?'Bedava kekini koy':'Bir kekini pasta yap'}`
@@ -520,12 +538,47 @@ const draw=()=>{
     :st.phase==='setup'?(setupSpots()[0]==='house'?'{house} Kekini koy':'{road} Yolunu koy')
     :st.move?(st.move==='thief'?'{thief} Hırsızın yeni yerini seç':'{police} Polisin yeni yerini seç'):!st.rolled?'{dice} Zar at':'';
   $('msg').innerHTML=rich(hint,28).replace(/(<\/svg>)(.+)$/s,'$1<span>$2</span>');$('dice').hidden=!!hint&&!lock||!st.dice;
-  $('undo').disabled=net?.role==='guest'?!net.undo||lock:!past.length||(!!net&&lock);
-  clearTimeout(timer);arm();showClock();if(isBot()&&net?.role!=='guest')timer=setTimeout(botStep,st.move==='discard'?150:wait);wait=BOT_DELAY;
+  $('undo').disabled=net?.role==='guest'?!net.undo||lock:!past.length||(!!net&&lock);if(st.offer)$('undo').disabled=true;drawOffer();if(basket){if(lock||!active())shut();else drawDeal()}
+  clearTimeout(timer);arm();showClock();if(isBot()&&!st.offer&&net?.role!=='guest')timer=setTimeout(botStep,st.move==='discard'?150:wait);wait=BOT_DELAY;
   if(focus&&document.activeElement?.id!==focus)$(focus)?.focus({preventScroll:true});
 };
 // Hamleler: insan ve bot aynı işlevleri kullanır.
-const trade=(g,k)=>{if(!RES.includes(g)||!RES.includes(k)||g===k)return;const r=rate(g);if(canGive(g)&&bank(k))change(()=>{me().hand[g]-=r;me().hand[k]++;msg=`{swap} Takas: ${r} {${g}} verdi, 1 {${k}} aldı`})};
+const amounts=x=>{const o={};for(const k of RES){const n=Math.floor(+x?.[k])||0;if(n>0&&n<=BANK)o[k]=n}return o}; // ağdan da gelebilir, süzülür
+const sum=g=>Object.values(g).reduce((a,n)=>a+n,0),owns=(p,g)=>RES.every(k=>st.players[p].hand[k]>=(g[k]||0)),say2=g=>RES.filter(k=>g[k]).map(k=>`${g[k]} {${k}}`).join(', ');
+const fair=(g,w)=>sum(g)>0&&sum(w)>0&&!RES.some(k=>g[k]&&w[k])&&owns(st.turn,g);
+const shift=(p,g,d)=>{for(const k in g)st.players[p].hand[k]+=d*g[k]};
+// Kilerle: verilen her malzeme kendi oranının katı olmalı. Karşılığında alınabilecek adet; oran tutmuyorsa null.
+const units=g=>Object.keys(g).every(k=>g[k]%rate(k)===0)?Object.keys(g).reduce((a,k)=>a+g[k]/rate(k),0):null;
+const bankSwap=(a,b)=>{const g=amounts(a),w=amounts(b);if(!active()||!fair(g,w)||units(g)!==sum(w)||Object.keys(w).some(k=>bank(k)<w[k]))return;
+  change(()=>{shift(st.turn,g,-1);shift(st.turn,w,1);msg=`{bank} Kilerle takas: ${say2(g)} verdi, ${say2(w)} aldı`})};
+const trade=(g,k)=>bankSwap({[g]:rate(g)},{[k]:1});
+// Oyunculara: teklif herkese sorulur, ilk kabul eden takası yapar. Süreyi oyunu yürüten cihaz tutar.
+const rivals=()=>[0,1,2,3].filter(p=>p!==st.turn&&!st.off[p]);
+const propose=(a,b)=>{const g=amounts(a),w=amounts(b);if(!active()||!fair(g,w))return;
+  st.offer={id:rnd(6),g,w,no:[]};st.asked=st.n;st.log.push(`${pt(st.turn)} {swap} Takas sordu: ${say2(g)} verir, ${say2(w)} ister`);save();draw()};
+const settle=p=>{const o=st.offer;if(!o)return;st.offer=null;
+  if(p!==null&&owns(p,o.w)&&owns(st.turn,o.g)){shift(st.turn,o.g,-1);shift(p,o.g,1);shift(p,o.w,-1);shift(st.turn,o.w,1);past=[];
+    msg=`${pt(st.turn)} {swap} ${pt(p)} ile takas yaptı\n${pt(st.turn)} ${list(o.w)}\n${pt(p)} ${list(o.g)}`}
+  else msg='{swap} Takas olmadı, kabul eden çıkmadı';
+  note(st.turn,st.turn);save();draw()};
+const cancelOffer=()=>settle(null);
+const answer=(p,yes,id)=>{const o=st.offer;if(!o||o.id!==id||!rivals().includes(p)||o.no.includes(p))return;
+  if(yes&&owns(p,o.w))return settle(p);
+  o.no.push(p);if(rivals().every(q=>o.no.includes(q)))settle(null);else{save();draw()}};
+// Botun gözünden bir elin değeri: hedeflere yakınlık ve az da olsa kart sayısı.
+const GOALS={tower:1,house:1.05,card:.6,road:.45};
+const handValue=h=>Object.entries(GOALS).reduce((a,[b,w])=>{const c=BUILD[b].cost,n=sum(c),have=Object.keys(c).reduce((x,k)=>x+Math.min(c[k],h[k]),0);return a+w*(have/n)**2},0)+.03*Math.min(7,sum(h));
+const willing=p=>{const {g,w}=st.offer,lv=level(p),h=st.players[p].hand;if(!owns(p,w))return false;
+  if(lv!=='easy'&&points(st.turn)>=st.win-2)return false; // kazanmak üzere olana yardım etmez
+  const after={...h};for(const k in g)after[k]+=g[k];for(const k in w)after[k]-=w[k];
+  return handValue(after)-handValue(h)+(lv==='easy'?Math.random()*.3-.1:0)>(lv==='hard'?.06:.02)};
+let ask=null;
+const askTick=()=>{const o=st.offer;if(!o||net?.role==='guest'){ask=null;return}
+  const now=Date.now(),people=rivals().filter(p=>!level(p)&&owns(p,o.w));
+  if(ask?.id!==o.id)ask={id:o.id,end:now+ASK_TIME+(net?700:0),bots:Object.fromEntries(rivals().filter(p=>!people.includes(p)).map(p=>{const yes=!!level(p)&&willing(p);return [p,[yes,now+(yes&&people.length?3200:700)+Math.random()*900]]}))};
+  for(const p in ask.bots)if(now>=ask.bots[p][1]&&!o.no.includes(+p)){answer(+p,ask.bots[p][0],o.id);if(st.offer!==o)return}
+  if(now>=ask.end)settle(null)};
+setInterval(askTick,200);
 const convert=k=>{const v=toConvert();if(v&&RES.includes(k))change(()=>{st.conv[v]=k;msg=`{tower} Tezgâhını 2:1 yaptı: {${k}}`})};
 const rob=p=>st.move==='steal'&&victims().includes(p)&&change(()=>{msg=steal(p)},true);
 const drawCard=()=>{if(!can('card')||!st.deck.length)return;change(()=>{const bot=isBot()||!!net;pay('card');const k=st.deck.pop(),h=me();if(k==='point')h.vp++;else{h.dev[k]=(h.dev[k]||0)+1;st.drawn[k]=(st.drawn[k]||0)+1}msg=bot&&k!=='point'?'{card} Gizli tarif çekti':`{card} Gizli tarif çekti: {${k==='road'?'road2':k}} ${DEV[k]?.name||'Ekstra 1 puan'}`},true)};
@@ -563,6 +616,7 @@ let trades=0,mood=1;
 // Kolay: dağınık yerleşir, takas yapmaz, bazen inşa fırsatını kaçırır. Orta: küçük hatalar yapar, az takas yapar.
 // Zor: hatasız oynar, eksik hammaddeye ağırlık verir, öndekini hedef alır, hırsızı zardan önce de kullanır.
 const botStep=()=>{
+  if(st.offer)return settle(rivals().find(p=>level(p)&&willing(p))??null);
   if(!isBot()&&!auto)return;
   const p=actor(),lv=level(p)||'mid',hard=lv==='hard',easy=lv==='easy',blur=easy?14:hard?0:4,fuzzy=(a,f)=>top(a,x=>f(x)+Math.random()*blur),hand=st.players[p].hand,dev=st.players[p].dev,inc=income(p),others=k=>st.players.reduce((a,h,i)=>a+(i===p?0:h.hand[k]),0);
   const miss=b=>{const m={};for(const k in BUILD[b].cost)if(BUILD[b].cost[k]>hand[k])m[k]=BUILD[b].cost[k]-hand[k];return m},gap=b=>Object.values(miss(b)).reduce((a,n)=>a+n,0);
@@ -599,17 +653,38 @@ const botStep=()=>{
   if(hard&&trades<6&&total(p)>=HAND_LIMIT){ // 8 gelmeden fazlalığı eksiğe çevir
     const b=goals.find(x=>gap(x)),m=b?miss(b):{},want=Object.keys(m).filter(bank),spare=RES.filter(k=>canGive(k)&&hand[k]-(BUILD[b]?.cost[k]||0)>=rate(k));
     if(want.length&&spare.length){trades++;return trade(top(spare,k=>hand[k]/rate(k)),top(want,k=>m[k]))}}
+  if(!easy&&st.asked!==st.n&&mood>(hard?.65:.75)){ // arada bir oyunculara takas sorar
+    const b=goals.find(x=>gap(x)===1)||goals.find(x=>gap(x)===2);
+    if(b){const w=top(Object.keys(miss(b)),k=>-inc[k]),extra=k=>hand[k]-(BUILD[b].cost[k]||0),g=top(RES.filter(k=>k!==w&&extra(k)>0),extra);
+      if(g)return propose({[g]:extra(g)>=4?2:1},{[w]:1})}}
   endTurn();
 };
 
-const undo=()=>{if(past.length){st=JSON.parse(past.pop());give=null;msg='{undo} Geri alındı';save();draw()}};
-const ACTS={roll,setup,drop,pick,moveMan,rob,convert,trade,drawCard,buildAt,layFree,endTurn,playDev,undo};
+const undo=()=>{if(past.length&&!st.offer){st=JSON.parse(past.pop());msg='{undo} Geri alındı';save();draw()}};
+const ACTS={roll,setup,drop,pick,moveMan,rob,convert,bankSwap,propose,cancelOffer,drawCard,buildAt,layFree,endTurn,playDev,undo};
 const act=(name,...a)=>net?.role==='guest'?say({t:'act',v:net.v,a:[name,...a]}):ACTS[name](...a);
 $('hand').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k||locked())return;
   if(st.move==='discard'){if(st.players[st.discard[0][0]].hand[k])act('drop',k);return}
-  if(give===k){give=null;draw()}
-  else if(!give){if(canGive(k)){give=k;draw()}}
-  else{const g=give;if(net?.role==='guest'){give=null;draw()}act('trade',g,k)}};
+  if(active())openDeal(k)};
+// Takas ekranı: üst sıra verilecekler, alt sıra istenenler.
+let basket=null;
+const shut=()=>{basket=null;$('trade').close()};
+const openDeal=k=>{basket={g:{},w:{}};basket[me().hand[k]?'g':'w'][k]=1;drawDeal();$('trade').showModal()};
+const drawDeal=()=>{
+  const {g,w}=basket,hand=me().hand;for(const k in g)if(g[k]>hand[k])g[k]=hand[k];
+  const row=(side,o,max,note)=>RES.map(k=>{const n=o[k]||0;return `<div class="${n?'has':''}"><button type="button" data-s="${side}" data-k="${k}" data-d="1" aria-label="${KINDS[k].name} ekle, seçilen ${n}"${n<max(k)?'':' disabled'}>${chip(k,38)}<b>${n||'+'}</b></button><small>${note(k)}</small><button type="button" class="less" data-s="${side}" data-k="${k}" data-d="-1" aria-label="${KINDS[k].name} azalt"${n?'':' disabled'}>−</button></div>`}).join('');
+  $('givers').innerHTML=row('g',g,k=>hand[k],k=>`${KINDS[k].name}<br>elinde ${hand[k]}`);$('takers').innerHTML=row('w',w,()=>9,k=>KINDS[k].name);
+  const u=units(g),kinds=RES.filter(k=>g[k]),short=RES.some(k=>w[k]>bank(k)),ok=fair(g,w)&&u===sum(w)&&!short;
+  $('dealnote').textContent=!sum(g)?'Vereceğin malzemeyi seç.':ok?'Kiler bu takası yapar.':u===null?`Kiler oranın: ${kinds.map(k=>`${rate(k)} ${KINDS[k].name}`).join(', ')} karşılığı 1 malzeme.`:short?'Kilerde istediğin kadar yok.':`Kilerden ${u} malzeme alabilirsin.`;
+  $('tobank').disabled=!ok;$('toall').disabled=!fair(g,w)};
+$('trade').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||!basket)return;const {s:side,k,d}=b.dataset,o=basket[side],z=basket[side==='g'?'w':'g'];
+  o[k]=Math.max(0,(o[k]||0)+ +d);if(!o[k])delete o[k];else delete z[k]; // aynı malzeme iki tarafta olamaz
+  drawDeal();document.querySelector(`#trade button[data-s="${side}"][data-k="${k}"][data-d="${d}"]`)?.focus()};
+$('tobank').onclick=()=>{const {g,w}=basket;shut();act('bankSwap',g,w)};$('toall').onclick=()=>{const {g,w}=basket;shut();act('propose',g,w)};
+$('nodeal').onclick=shut;$('trade').onclose=()=>basket=null;
+// Sorulan takas: herkes görür, cevabı ilgili oyuncunun cihazı verir.
+$('offer').onclick=e=>{const b=e.target.closest('button');if(!b||!st.offer)return;if(b.dataset.p===undefined)return act('cancelOffer');
+  const p=+b.dataset.p,yes=b.dataset.y==='1',id=st.offer.id;if(net?.role==='guest'){for(const x of $('offer').querySelectorAll('button'))x.disabled=true;say({t:'act',v:net.v,a:['answer',yes,id]})}else answer(p,yes,id)};
 $('choice').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d||locked())return;
   if(d.k)act(toConvert()?'convert':'pick',d.k);
   else if(st.move==='steal')act('rob',+d.p)};
@@ -652,7 +727,7 @@ $('map').onpointermove=e=>{
   view.x-=(bx-ax)*u;view.y-=(by-ay)*u;zoomAt(gap()/Math.max(1,g),bx,by)};
 $('map').onpointerup=$('map').onpointercancel=e=>fingers.delete(e.pointerId);
 $('map').addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
-$('zin').innerHTML=pic('plus',22);$('zout').innerHTML=pic('minus',22);
+$('tobank').innerHTML=pic('bank',24)+' Kilerle takas';$('toall').innerHTML=pic('human',24)+' Oyunculara sor';$('zin').innerHTML=pic('plus',22);$('zout').innerHTML=pic('minus',22);
 $('zin').onclick=()=>zoomMid(1.5);$('zout').onclick=()=>zoomMid(1/1.5);
 addEventListener('resize',look);
 // iPhone'da iki parmak yalnızca haritayı büyütür; sayfanın kendisi büyüyüp öyle kalmasın.
@@ -667,7 +742,7 @@ const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['s
   ['road','Bisküvi yolu',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Kek',costs('house')+'Zardan 1 malzeme getirir.'],['tower','Katlı pasta',costs('tower')+'Kekin yerine yapılır, zardan 2 malzeme getirir.'],
   ['thief','Hırsız',`8 gelince oynar, durduğu yer malzeme vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','6 gelince oynar, altıgeni hırsızdan korur.'],
   ['mono','Monopol',DEV.mono.help],['invent','İcat',DEV.invent.help],['road2',DEV.road.name,DEV.road.help],
-  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['swap','Takas','Kıyıdaki pazar tezgâhının oranıyla kilerle değiş.'],['bank','Kiler','Yığın alçaldıkça kilerdeki malzeme azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
+  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['swap','Takas','Zardan sonra elindeki bir malzemeye dokun. Kiler 4 aynı malzemeye 1 verir, pazar tezgâhı oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kiler','Yığın alçaldıkça kilerdeki malzeme azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
   .map(([k,n,t])=>`<dt>${KINDS[k]?chip(k,36):pic(k,36)}</dt><dd><b>${n}</b>${t}</dd>`).join('');
 $('logb').innerHTML='<svg class="i" width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-38-28H-30M-38 0H-30M-38 28H-30M-12-28H38M-12 0H38M-12 28H38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
 $('logb').onclick=()=>{ // en yeni hamle üstte
@@ -741,6 +816,7 @@ const hostGet=m=>{
   net.last[p]=Date.now();
   if(!net.playing){if(m.v!==net.v)tell();return}
   awake(p);
+  if(m.t==='act'&&Array.isArray(m.a)&&m.a[0]==='answer')return answer(p,m.a[1]===true,m.a[2]);
   if(m.t==='act'){if(m.v===net.v&&actor()===p&&Array.isArray(m.a)&&Object.hasOwn(ACTS,m.a[0]))ACTS[m.a[0]](...m.a.slice(1));else tell(cid)}
   else if(m.t==='hi'&&(m.v!==net.v||m.all))tell(cid,m.all)};
 const awake=p=>{if(st.away[p]){st.away[p]=false;save();draw()}};
@@ -757,7 +833,7 @@ const guestGet=m=>{
   const s=m.st,old=net.playing&&st.pool?st.log:[],first=!net.playing;
   if(s.from>old.length)say({t:'hi',v:0,all:true});
   s.log=[...old.slice(0,s.from),...s.log];delete s.from;
-  Object.assign(net,{joined:true,playing:true,seat:m.seat,v:m.v,undo:m.undo});st=s;give=null;due=m.left===null?0:Date.now()+m.left;keep();
+  Object.assign(net,{joined:true,playing:true,seat:m.seat,v:m.v,undo:m.undo});st=s;due=m.left===null?0:Date.now()+m.left;keep();
   if(first){$('new').close();wide()}
   if(m.toast&&m.toast.n!==net.said){net.said=m.toast.n;if(!m.toast.plain||m.toast.who!==net.seat)toast(m.toast.text,m.toast.who,m.toast.dice)}
   if(st.phase==='over'&&!net.over){net.over=true;wide()}else if(st.phase!=='over')net.over=false;
@@ -809,7 +885,7 @@ $('enter').onclick=()=>{const name=myName();if(!name)return;const code=$('code')
   dial({role:'guest',code,cid:rnd(16),name,seat:null,who:[],names:[],playing:false,v:0})};
 $('copy').onclick=async()=>{const t=net?.code;if(!t)return;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents($('rcode'));const q=getSelection();q.removeAllRanges();q.addRange(r);try{document.execCommand('copy')}catch{}}$('copy').textContent='Kopyalandı';setTimeout(()=>$('copy').textContent='Kopyala',1500)};
 $('start').onclick=()=>{const o=net?{...opts,seats:opts.seats.map((s,i)=>s==='human'&&i&&!net.who[i]?'off':s)}:opts;
-  $('new').close();past=[];st=fresh(shuffle(deck()),undefined,o);st.turn=st.queue[0];picked=give=null;msg='';clock='';wide();
+  $('new').close();past=[];st=fresh(shuffle(deck()),undefined,o);st.turn=st.queue[0];picked=null;msg='';clock='';wide();
   if(net){net.playing=true;st.names=net.names.map((n,i)=>net.who[i]?n:null);net.toast=null;net.who.forEach((c,i)=>{if(c)net.last[i]=Date.now()})}
   save();draw()};
 const home=()=>{quit();const o=saved();if(o)st=o;past=[];clock='';draw();lobby()}; // çevrimiçi oyundan telefondaki oyuna dön
@@ -822,7 +898,7 @@ const showClock=()=>{const t=left(),el=$('clock');el.hidden=t===null;if(t!==null
 let hidden=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden=Date.now();else if(hidden){if(due&&!net)due+=Date.now()-hidden;hidden=0}}); // telefondaki oyunda arka planda süre durur
 setInterval(()=>{netTick();stayOn();showClock();
   if(!net&&$('new').open&&due)due+=500;
-  if(due&&Date.now()>=due&&net?.role!=='guest'&&st.phase!=='over'&&!isBot()){auto=true;try{if(active())endTurn();else botStep()}finally{auto=false}}},500);
+  if(due&&Date.now()>=due&&net?.role!=='guest'&&st.phase!=='over'&&!isBot()){auto=true;try{if(st.offer)settle(null);if(active())endTurn();else botStep()}finally{auto=false}}},500);
 const firstTime=!saved();
 {let o;try{o=JSON.parse(localStorage.getItem(NETKEY))}catch{}
 if(o?.code&&(o.role==='guest'||!o.playing||valid(o.st?.board,deck()))){ // yarım kalan odaya dön
