@@ -76,27 +76,29 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 #new .main{width:100%;background:#2f6b45;font-size:18px;margin-top:8px}#new #leave{width:100%;margin-top:8px;background:#7d3034}#new #nonew{width:100%;background:none;color:#12313b;margin-top:4px}#join{display:grid;gap:4px}#join label{display:grid;font-size:14px}#join .row input{flex:1;letter-spacing:3px;text-transform:uppercase}#join #code::placeholder{letter-spacing:0;text-transform:none}
 #room{display:flex;align-items:center;gap:10px;background:#183d4a;color:#ece4d0;border-radius:12px;padding:6px 6px 6px 12px}#rcode{flex:1;font-size:26px;letter-spacing:4px;user-select:text}#new #copy{background:#ece4d0;color:#12313b}#note{margin:6px 0;font-size:15px;line-height:1.3}#note:empty{display:none}
 #link{position:absolute;left:0;right:0;top:0;background:#7d3034;color:#f0eadb;text-align:center;font-size:15px;padding:4px}#goal{margin-left:auto;display:flex;align-items:center;gap:2px}
-#clock{font-size:20px;min-width:30px;font-variant-numeric:tabular-nums}#clock.hot{background:#a63c40;border-radius:8px;padding:0 5px}.pl i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+#clock,#clock2{font-size:20px;min-width:30px;font-variant-numeric:tabular-nums}#clock.hot,#clock2.hot{background:#a63c40;border-radius:8px;padding:0 5px}.pl i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
 #new #myname,#new #code{font-size:16px}
 #cast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;pointer-events:none;padding:22px 26px 16px;border-radius:22px;background:#10222ad9}
 #cast div{display:flex;gap:18px}#cast svg{width:84px;height:84px;display:block}#cast b{background:var(--c);color:var(--t);border-radius:12px;padding:3px 16px;font-size:26px;line-height:1.3;white-space:nowrap}
 .tumble svg{animation:tumble .4s linear infinite}.tumble svg+svg{animation-direction:reverse;animation-duration:.46s}@keyframes tumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(90deg) translateY(-9px)}50%{transform:rotate(180deg) translateY(0)}75%{transform:rotate(270deg) translateY(9px)}100%{transform:rotate(360deg) translateY(0)}}
 .rolling .lit,.rolling #dice,.rolling #msg,.rolling .pick{visibility:hidden}
-#trade{width:min(400px,95vw);padding:14px;max-height:94vh;overflow:auto}#trade h2{margin:0 0 4px}#trade h3{margin:8px 0 4px;font-size:15px}.goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.goods div{display:grid;justify-items:center;border-radius:10px;padding:3px;text-align:center;background:#dcd3bd}.goods .has{background:#b9c9c4;outline:2px solid #183d4a}.goods small{font-size:12px;line-height:1.15}
-#trade .goods button{margin:0;width:100%;background:none;color:#12313b;padding:2px 0;min-height:62px;display:grid;justify-items:center;line-height:1.1;font-size:20px;opacity:1}#trade .goods .less{min-height:36px;font-size:24px;background:#183d4a;color:#ece4d0;border-radius:8px;margin-top:3px}#trade .goods .less:disabled{opacity:.2}
-#dealnote{margin:8px 0;font-size:15px;line-height:1.3;min-height:20px}.ans{display:flex;gap:6px;align-items:center}.ans span{flex:1}#trade .ans button,#offer button{margin:0;flex:1;width:auto;display:flex;gap:5px;align-items:center;justify-content:center;background:#183d4a;color:#ece4d0;font-size:15px;line-height:1.1;padding:4px 8px}#trade #nodeal{margin-top:4px}
-#offer{position:absolute;left:6px;right:6px;bottom:6px;max-width:460px;margin:auto;max-height:calc(100% - 12px);overflow:auto;background:#10222af5;border:3px solid var(--c);border-radius:14px;padding:8px 12px 12px;display:grid;gap:7px;font-size:17px;line-height:1.3}#offer p{margin:0}
-.deal{display:flex;align-items:center;gap:8px}.deal>div{flex:1;background:#234f5e;border-radius:10px;padding:4px 8px}.deal small{display:block;font-size:13px}.who{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px}#offer button{background:#345764}#offer .yes{background:#2f6b45}
+/* Takas, haritanın altındaki satırların yerine açılır; harita hep görünür. */
+.dock{height:var(--h);grid-auto-rows:minmax(0,1fr);align-items:center;overflow:auto;display:grid;gap:5px;position:relative}.trading>#hand,.trading>#turn,.trading>#dev,.asking>#turn,.asking>#dev{display:none}
+.goods{height:100%;display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));gap:4px}.goods>b,.pill{border-radius:9px;display:grid;place-items:center;font-size:24px;line-height:1}.minus{background:#7d3034}.plus{background:#2f6b45}
+.goods button{background:#183d4a;padding:0 2px;min-height:40px;height:100%;display:flex;align-items:center;justify-content:center;gap:4px;font-size:20px;line-height:1}.goods button.has{background:var(--ink);color:#12313b}.goods small{display:block;font-size:12px;line-height:1.1;opacity:.75}
+.acts,.ask{display:flex;gap:4px;align-items:center}.acts button,.ask button{min-height:40px}.ask:not(.me) button{min-width:36px;padding:0 4px;flex:0 1 46px}.no svg path{stroke:#f0eadb}.acts button,.ask button{min-width:46px;padding:2px 10px;background:#183d4a;display:flex;align-items:center;justify-content:center;gap:3px;font-size:18px}.acts #tobank,.acts #toall{flex:1}.acts #tobank:enabled,.acts #toall:enabled,.ask .yes{background:#2f6b45}
+.ask{flex-wrap:wrap;justify-content:center}.ask>span{display:flex;align-items:center;gap:3px;min-height:36px}.pill{display:flex;gap:4px;padding:2px 9px;font-size:20px;min-height:36px}.ask.me button{flex:1}.ask .no{background:#7d3034}#offer{padding-bottom:6px;grid-auto-rows:auto;align-content:space-evenly}
 .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#d9b252;transform-origin:left;animation:bar linear forwards}@keyframes bar{to{transform:scaleX(0)}}
 </style></head><body><main>
 <h1>Hammadde haritası</h1>
 <div id="game"><div id="top"><section id="bank" aria-labelledby="bankh"><h2 id="bankh"></h2><div id="kinds"></div></section><button id="logb" aria-label="Oyun günlüğü"></button><button id="help" aria-label="Yardım">?</button><button id="mix" aria-label="Yeni oyun"></button></div>
 <div id="players"></div>
-<div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="cast" aria-hidden="true" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div><div id="offer" role="group" aria-label="Takas teklifi" hidden></div></div>
+<div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="cast" aria-hidden="true" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div></div>
 <div id="hand" role="group" aria-label="Malzemelerin"></div>
 <div id="turn"><h2 id="who"></h2><b id="clock" role="timer" hidden></b><p id="msg"></p><button id="undo" aria-label="Geri al"></button><div id="dice" role="img"></div><button id="roll" aria-label="Zar at"></button><button id="next" aria-label="Sırayı geçir"></button></div>
-<div id="dev" role="group" aria-label="Gizli tarifler"></div></div>
+<div id="dev" role="group" aria-label="Gizli tarifler"></div>
+<div id="trade" class="dock" role="group" aria-label="Takas" hidden><div class="goods" id="givers"></div><div class="goods" id="takers"></div><div class="acts"><button id="nodeal" type="button" aria-label="Vazgeç"></button><button id="redeal" type="button" aria-label="Seçimi sil"></button><b id="clock2" hidden></b><button id="tobank" type="button"></button><button id="toall" type="button" aria-label="Oyunculara sor"></button></div></div>
+<div id="offer" class="dock" role="group" aria-label="Takas teklifi" hidden></div></div>
 </main>
 <dialog id="new" aria-labelledby="newh"><h2 id="newh">Yeni oyun</h2>
 <div class="seg" role="group" aria-label="Oyun türü"><button id="m-local" type="button">Bu telefonda</button><button id="m-net" type="button">Çevrimiçi</button></div>
@@ -109,7 +111,6 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <div class="row"><span id="winl">Bitiş puanı</span><span class="stepper" role="group" aria-labelledby="winl"><button id="less" type="button" aria-label="Azalt">−</button><b id="win" aria-live="polite"></b><button id="more" type="button" aria-label="Artır">+</button></span></div>
 <label class="row">2 puanı geçmeyene hırsız atılamaz<input id="shield" type="checkbox"></label></div>
 <button id="start" class="main" type="button">Başlat</button><button id="leave" type="button" hidden>Odadan çık</button><button id="nonew" type="button">Vazgeç</button></dialog>
-<dialog id="trade" aria-labelledby="tradeh"><h2 id="tradeh">Takas</h2><h3>Vereceklerin</h3><div class="goods" id="givers"></div><h3>Alacakların</h3><div class="goods" id="takers"></div><p id="dealnote" role="status"></p><div class="ans"><button id="tobank" type="button"></button><button id="toall" type="button"></button></div><button id="nodeal" type="button">Vazgeç</button></dialog>
 <dialog id="logd" aria-label="Oyun günlüğü"><ol id="log"></ol><button id="nolog">Kapat</button></dialog>
 <dialog id="helpd" aria-labelledby="helph"><h2 id="helph">Ne ne demek?</h2><dl id="helpl"></dl><button id="nohelp">Tamam</button></dialog>
 <script>{
@@ -368,22 +369,31 @@ const setup=k=>st.phase==='setup'&&!toConvert()&&setupSpots()[1].includes(k)&&ch
   if(st.step<2*st.order.length)st.turn=seat();else{st.phase='play';st.turn=st.order[0];st.dice=null;msg=''}
 });
 
-const HALO={road:"M-26-9H26Q31-9 31-4V4Q31 9 26 9H-26Q-31 9-31 4V-4Q-31-9-26-9Z",house:"M-25 20V-4Q-25-15-14-15H14Q25-15 25-4V20Z",tower:"M-27 32V13H-20V-4H-13V-21H13V-4H20V13H27V32Z"};
+const HALO={road:"M-26-9H26Q31-9 31-4V4Q31 9 26 9H-26Q-31 9-31 4V-4Q-31-9-26-9Z",house:"M-25 5L-20 31H20L25 5Q35 2 33-9Q31-19 20-20Q16-35 0-35Q-16-35-20-20Q-31-19-33-9Q-35 2-25 5Z",tower:"M-37 35V8Q-37 3-32 3H-24V-20Q-24-25-19-25H19Q24-25 24-20V3H32Q37 3 37 8V35Z"};
 const halo=(t,p)=>`<path d="${HALO[t]}" fill="none" stroke="#f0eadb" stroke-width="12" stroke-linejoin="round"/>`;
 const cream='fill="#ece4d0"';
 const icon=(t,p)=>{const {color:c,line:l}=PLAYERS[p],body=`<path d="${HALO[t]}" fill="${c}" stroke="${l}" stroke-width="5" stroke-linejoin="round"/>`;
   if(t==='road')return body+`<g ${cream}><circle cx="-19" r="3"/><circle cx="-6.5" r="3"/><circle cx="6.5" r="3"/><circle cx="19" r="3"/></g>`;
-  if(t==='house')return body+`<path ${cream} d="M-22-6Q-22-12-14-12H14Q22-12 22-6V-5Q18 2 13-4Q9-8 5-1Q0 6-5-2Q-9-8-13-3Q-18 2-22-4Z"/><circle cy="-19" r="7" fill="${c}" stroke="#f0eadb" stroke-width="3.5"/>`;
-  return body+`<path ${cream} d="M-10-18H10V-13Q5-7 0-13Q-5-7-10-13ZM-17-1H17V4Q11 10 6 4Q0 10-6 4Q-11 10-17 4ZM-24 16H24V21Q18 28 12 21Q6 28 0 21Q-6 28-12 21Q-18 28-24 21Z"/><path d="M0-41 4-33 13-32 6-26 8-17 0-21-8-17-6-26-13-32-4-33Z" fill="#d9b252" stroke="${l}" stroke-width="3" stroke-linejoin="round"/>`};
-const edge=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return `translate(${(a.x+b.x)/2} ${(a.y+b.y)/2}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`};
+  if(t==='house')return body+`<path d="M-25 5L-20 31H20L25 5Q19 11 12.5 5Q6 11 0 5Q-6 11-12.5 5Q-19 11-25 5Z" ${cream} stroke="${l}" stroke-width="4" stroke-linejoin="round"/><path d="M-9 14L-7 28M9 14L7 28" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M-17-9Q-14-22-3-25" fill="none" stroke="#ece4d0" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>`;
+  return body+`<path ${cream} d="M-20-21H20V-13Q15-5 10-13Q5-5 0-13Q-5-5-10-13Q-15-5-20-13ZM-33 7H33V15Q27 24 22 15Q16 24 11 15Q5 24 0 15Q-5 24-11 15Q-16 24-22 15Q-27 24-33 15Z"/><path d="M0-62 7-47 23-45 11-34 14-18 0-26-14-18-11-34-23-45-7-47Z" fill="#d9b252" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>`};
+const edgeTurn=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+const edge=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return `translate(${(a.x+b.x)/2} ${(a.y+b.y)/2}) rotate(${edgeTurn(k)})`};
 const at=k=>`translate(${VERTS[k].x} ${VERTS[k].y})`;
 // Yerleşimde sıradaki parça ve konabileceği yerler.
 const setupSpots=()=>{
   const type=st.last!==null?'road':'house',open=v=>Object.keys(EDGES).filter(e=>EDGES[e].includes(v)&&!(e in st.roads));
   return [type,type==='road'?open(st.last):Object.keys(VERTS).filter(v=>roomy(v)&&open(v).length)]};
 // Yapı yerleri: başlangıçta nokta, oyunda yapının kesik çizgili taslağı.
-const spotsOf=(type,ks,dot)=>ks.map((k,i)=>`<g class="spot" data-s="${k}" data-t="${type}" tabindex="0" role="button" aria-label="${BUILD[type].name}, yer ${i+1}" transform="${type==='road'?edge(k):at(k)} scale(.9)"><circle r="42" fill="transparent"/>${dot&&type!=='road'?'<circle class="dot" r="14"/>':type==='road'?`<path class="way" d="M-22-8H22V8H-22Z" stroke="${PLAYERS[st.turn].color}"/>`
-  :`<path class="way new" d="${HALO[type]}" stroke="${PLAYERS[st.turn].color}"/><path d="M-9 ${type==='tower'?14:3}h18m-9-9v18" stroke="${PLAYERS[st.turn].color}" stroke-width="6"/>`}</g>`).join('');
+// İlk dokunuş yeri seçer (✓ görünür), aynı yere ikinci dokunuş yapar.
+let armed=null;
+// Rozet, köşenin yol geçmeyen yanında durur.
+const freeSide=k=>{const [a,b]=EDGES[Object.keys(EDGES).find(e=>EDGES[e].includes(k))].map(v=>VERTS[v]),v=VERTS[k],o=a===v?b:a,right=o.x>v.x;return (Math.abs(o.y-v.y)<1?!right:right)?31:-31};
+const badge=(c,d,x=0,y=0,turn=0)=>`<g class="way badge" transform="translate(${x} ${y}) rotate(${turn})" style="fill:none;stroke-dasharray:none"><circle r="17" fill="${c}" stroke="#f0eadb" stroke-width="5"/><g stroke="#f0eadb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${d}</g></g>`;
+const sure=(t,k)=>armed?.id===`${t}|${k}`&&armed.at===st.log.length;
+const spotsOf=(type,ks,dot)=>ks.map((k,i)=>{const c=PLAYERS[st.turn].color,on=sure(type,k),road=type==='road';return `<g class="spot${on?' sure':''}" id="s-${type}-${k}" data-s="${k}" data-t="${type}" tabindex="0" role="button" aria-label="${BUILD[type].name}, yer ${i+1}${on?', onaylamak için tekrar dokun':''}" transform="${road?edge(k):at(k)} scale(${on&&road?1.15:.9})"><circle r="42" fill="transparent"/>`+(road?on?halo('road')+icon('road',st.turn)+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',0,0,-edgeTurn(k)):`<path class="way" d="M-22-8H22V8H-22Z" stroke="${c}"/>`
+  :on?`<g transform="scale(1.11)">${halo(type)}${icon(type,st.turn)}</g>`+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',freeSide(k),-8)
+  :dot?'<circle class="dot" r="14"/>':type==='tower'?badge(c,'<path d="M-8 0H8M0-8V8"/>',freeSide(k),-8) // kek görünür kalır, yanında artı rozeti
+  :`<path class="way new" d="${HALO[type]}" stroke="${c}"/><path d="M-10 0h20m-10-10v20" stroke="${c}" stroke-width="7"/>`)+'</g>'}).join('');
 const spots=()=>{
   if(locked())return '';
   if(st.phase==='setup')return toConvert()?'':spotsOf(...setupSpots(),true);
@@ -392,7 +402,7 @@ const spots=()=>{
   return ['road','house','tower'].filter(can).map(b=>spotsOf(b,places(b))).join('')}; // hammadde yetiyorsa kendiliğinden görünür
 // Yan yana işaretlerde parmağa en yakın olan seçilir; klavyede odaktaki.
 const nearest=e=>{
-  const hit=e.target.closest('.spot');if(!hit||!e.detail)return hit;
+  const hit=e.target.closest('.spot');if(!hit||!e.detail||e.target.closest('.badge'))return hit;
   const m=$('map').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
   return [...$('map').querySelectorAll('.spot')].map(g=>{const c=g.transform.baseVal[0].matrix;return [Math.hypot(c.e-q.x,c.f-q.y),g]}).sort((a,b)=>a[0]-b[0])[0][1]};
 const port=(e,i)=>{
@@ -440,8 +450,8 @@ const PIC={
   card:['Gizli tarif','<rect x="-35" y="-46" width="70" height="92" rx="11" fill="#574a7d" stroke="#f0eadb" stroke-width="7"/><path d="M-15 22V6A15 15 0 1 1-10-22A14 14 0 0 1 10-22A15 15 0 1 1 15 6V22Z" fill="#f0eadb"/><path d="M-15 15H15" stroke="#574a7d" stroke-width="5"/><path d="M-15 32H15" stroke="#d9b252" stroke-width="7"/>'],
   thief:['Hırsız',up(thiefArt)],police:['Polis',up(policeArt)],
   road:['Bisküvi yolu',oneRoad(0,0)],
-  house:['Kek','<path d="M-40-4Q-40-22-24-22H24Q40-22 40-4V0Q32 12 24 2Q16-6 8 6Q0 18-8 4Q-16-6-24 4Q-32 12-40 0ZM-40 13Q-32 20-24 12Q-16 4-8 14Q0 26 8 16Q16 4 24 12Q32 20 40 13V42H-40Z" fill="currentColor"/><circle cy="-34" r="9" fill="currentColor"/>'],
-  tower:['Katlı pasta','<path d="M-42 23H42V46H-42ZM-30 1H30V18H-30ZM-18-20H18V-4H-18Z" fill="currentColor"/><path d="M0-50 5-41 15-40 8-33 10-23 0-28-10-23-8-33-15-40-5-41Z" fill="currentColor"/>'],
+  house:['Kek','<g transform="scale(1.3)"><path d="M-24-1Q-35-2-33-11Q-31-20-20-21Q-16-35 0-35Q16-35 20-21Q31-20 33-11Q35-2 24-1ZM-23 6H23L18 33H-18Z" fill="currentColor"/></g>'],
+  tower:['Katlı pasta','<path d="M-46 14H46V46H-46ZM-29-14H29V8H-29ZM0-52 7-39 21-37 11-28 14-18H-14L-11-28-21-37-7-39Z" fill="currentColor"/>'],
   road2:['Çifte bisküvi',oneRoad(0,-18)+oneRoad(0,18)],
   mono:['Monopol','<path d="M-26-40V0A26 26 0 0 0 26 0V-40" fill="none" stroke="#a63c40" stroke-width="20"/><path d="M-26-46V-28M26-46V-28" stroke="#c0c8cb" stroke-width="20"/><g fill="currentColor"><circle cx="0" cy="-34" r="7"/><circle cx="0" cy="-12" r="7"/></g>'],
   invent:['İcat','<path d="M-14 22Q-14 10-24 0A32 32 0 1 1 24 0Q14 10 14 22Z" fill="#d9b252" stroke="#7a5a00" stroke-width="5"/><path d="M-13 31H13M-9 42H9" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'],
@@ -453,6 +463,7 @@ const PIC={
   undo:['Geri al',`<path ${ln} d="M-36-14H14A24 24 0 0 1 14 34H-14M-14-36-36-14-14 8"/>`],
   fresh:['Yeni oyun',`<path ${ln} d="M32-14A34 34 0 1 0 34 10M36-38V-13H11"/>`],
   no:['Yok','<path d="M-28-28 28 28M28-28-28 28" stroke="#c9655c" stroke-width="15" stroke-linecap="round"/>'],
+  ok:['Tamam',`<path ${ln} d="M-32 2-8 26 34-24"/>`],
   minus:['Uzaklaştır',`<path ${ln} d="M-30 0H30"/>`],
   plus:['Al',`<path ${ln} d="M-30 0H30M0-30V30"/>`],
   down:['Bırak',`<path ${ln} d="M0-36V32M-24 8 0 32 24 8"/>`],
@@ -491,25 +502,26 @@ const toast=(t,p,d)=>{ // önce zarlar yuvarlanır, sonra bilgi kutusu çıkar
     else{const q=box.querySelector('div');if(!q)face(any(),any());else q.innerHTML=die(any())+die(any());setTimeout(step,ROLL_SPIN/9)}};
   box.innerHTML='';step()};
 let seenOffer={};
-const drawOffer=()=>{const o=st.offer,el=$('offer');el.hidden=!o;if(!o){if(el.innerHTML)el.innerHTML='';return}
+const drawOffer=()=>{const o=st.offer,el=$('offer');if(!o){if(!el.hidden){undock(el,'asking');el.innerHTML=''}return}
+  if(basket)shut();
   if(seenOffer.id!==o.id){seenOffer={id:o.id,at:Date.now()};showing++;$('toast').classList.remove('show');$('cast').hidden=true;$('game').classList.remove('rolling')}
-  const mine=net?.playing?[net.seat]:[0,1,2,3].filter(p=>!st.bots[p]&&!st.off[p]),own=mine.includes(st.turn),asked=rivals().filter(p=>mine.includes(p)&&!o.no.includes(p)),you=mine.length===1&&!own;
-  const goods=g=>RES.filter(k=>g[k]).map(k=>`<span class="nb">${g[k]} ${chip(k,30)} ${KINDS[k].name}</span>`).join(' ');
-  el.style.setProperty('--c',PLAYERS[st.turn].color);
-  el.innerHTML=`<p>${token(st.turn,24)} <b>${nm(st.turn)}</b> takas soruyor</p><div class="deal"><div><small>${own&&mine.length===1?'Verirsin':you?'Sana verir':'Verir'}</small>${goods(o.g)}</div>${pic('swap',28)}<div><small>${own&&mine.length===1?'Alırsın':you?'Senden ister':'İster'}</small>${goods(o.w)}</div></div>
-<div class="who">${rivals().map(p=>`<span>${token(p,20)} ${o.no.includes(p)?'Hayır':'Düşünüyor'}</span>`).join('')}</div>
-${asked.map(p=>{const can=owns(p,o.w);return `<div class="ans">${mine.length>1?`<span>${token(p,24)} ${nm(p)}</span>`:''}<button type="button" class="yes" data-p="${p}" data-y="1"${can?'':' disabled'}>${can?'Kabul et':'Malzemen yetmiyor'}</button><button type="button" data-p="${p}" data-y="0">Hayır</button></div>`}).join('')}${own?'<div class="ans"><button type="button">Vazgeç</button></div>':''}
+  dock(el,'asking','turn');
+  const mine=net?.playing?[net.seat]:[0,1,2,3].filter(p=>!st.bots[p]&&!st.off[p]),own=mine.includes(st.turn),eye=mine.length===1&&!own?mine[0]:st.turn; // eksi ve artı, bakan oyuncuya göre
+  const pill=(g,s)=>RES.filter(k=>g[k]).map(k=>`<span class="pill ${s==='−'?'minus':'plus'}">${s}${g[k]} ${chip(k,28)}</span>`).join(''),waits=p=>mine.includes(p)&&!o.no.includes(p);
+  const btn=p=>`<button type="button" class="yes" data-p="${p}" data-y="1" aria-label="${nm(p)}: kabul et"${owns(p,o.w)?'':' disabled'}>${pic('ok',24)}</button><button type="button" class="no" data-p="${p}" data-y="0" aria-label="${nm(p)}: hayır">${pic('no',24)}</button>`;
+  el.innerHTML=`<div class="ask" role="status"><span>${token(st.turn,30)}${eye===st.turn?'':pic('swap',24)+token(eye,30)}</span>${pill(eye===st.turn?o.g:o.w,'−')}${pic('swap',22)}${pill(eye===st.turn?o.w:o.g,'+')}${own?`<button type="button" class="no" aria-label="Teklifi geri çek">${pic('undo',22)}</button>`:''}</div>
+<div class="ask${mine.length===1?' me':''}">${rivals().map(p=>`<span>${token(p,26)}${o.no.includes(p)?pic('no',18):waits(p)?'':'…'}</span>${waits(p)?btn(p):''}`).join('')}</div>
 <i class="bar" style="animation-duration:${ASK_TIME}ms;animation-delay:-${Date.now()-seenOffer.at}ms"></i>`};
 const draw=()=>{
   const focus=document.activeElement?.id,P=PLAYERS[st.turn];
   const sum=st.phase==='play'&&st.rolled?st.dice[0]+st.dice[1]:0;
   const land=(s,c)=>CENTER.map(({x,y})=>`<polygon points="${hex(s)}" fill="${c}" transform="translate(${x} ${y})"/>`).join('');
-  const marks=spots().split(/(?=<g class="spot")/); // yol işaretleri taşların altında kalır
+  const top=m=>m.includes('class="spot sure"'),marks=spots().split(/(?=<g class="spot)/).sort((a,b)=>top(a)-top(b)),low=m=>m.includes('data-t="road"')&&!top(m); // yol işaretleri taşların altında kalır, seçili olan en üstte durur
   $('map').innerHTML=`<defs>${weave}</defs>`+land(118,'#5a4d3d')+PORT_EDGES.map(port).join('')
     +CELLS.map((_,i)=>tile(i,st.board[i],st.nums[i],st.nums[i]===sum&&i!==st.thief)).join('')
     +Object.entries(st.roads).map(([k,p])=>`<g class="road" transform="${edge(k)} scale(1.02 .95)">${halo('road',p)}${icon('road',p)}</g>`).join('')
-    +marks.filter(m=>m.includes('data-t="road"')).join('')
-    +Object.entries(st.towns).map(([k,t])=>`<g class="town" transform="${at(k)} scale(.88)"><ellipse cx="3" cy="24" rx="28" ry="8" fill="#000" opacity=".35"/>${halo(t.t,t.p)}${icon(t.t,t.p)}</g>`).join('')+men()+picks()+marks.filter(m=>!m.includes('data-t="road"')).join('')
+    +marks.filter(low).join('')
+    +Object.entries(st.towns).map(([k,t])=>`<g class="town" transform="${at(k)}${t.t==='tower'?' translate(0 4)':''}"><ellipse cx="3" cy="33" rx="34" ry="8" fill="#000" opacity=".3"/>${halo(t.t,t.p)}${icon(t.t,t.p)}</g>`).join('')+men()+picks()+marks.filter(m=>!low(m)).join('')
     +(st.phase==='over'?`<g><path d="M-420-70H420L390 0 420 70H-420L-390 0Z" fill="${PLAYERS[st.winner].color}" stroke="#ece4d0" stroke-width="8"/><g transform="translate(-240 0) scale(1.15)">${PIC.trophy[1]}</g><text x="50" y="28" font-size="${nm(st.winner).length>7?60:84}" fill="${PLAYERS[st.winner].text}">${nm(st.winner)}</text></g>`:'');
   $('map').setAttribute('aria-label','Harita, üstten alta: '+st.board.map((k,i)=>KINDS[k].name+(st.nums[i]?' '+st.nums[i]:'')).join(', ')+'. Hırsız: '+tileName(st.thief)+'. Polis: '+(st.police===null?'harita dışında':tileName(st.police))+'. Pazar tezgâhları: '+st.ports.map(k=>k==='*'?'3:1':KINDS[k].name+' 2:1').join(', '));
   for(const b of $('kinds').children){const k=b.dataset.k,n=bank(k);b.setAttribute('aria-pressed',picked===k);b.setAttribute('aria-label',`Kilerde ${KINDS[k].name}: ${!n?'yok':n<5?'az':n<12?'orta':'çok'}`);b.innerHTML=pile(k,n)}
@@ -528,7 +540,7 @@ const draw=()=>{
   $('choice').innerHTML=lock?'':st.move==='steal'?victims().map(p=>`<button id="c-${p}" data-p="${p}" style="--c:${PLAYERS[p].color};--t:${PLAYERS[p].text}" aria-label="${nm(p)}">${token(p,32)}${pic('cards',26)}${total(p)}</button>`).join('')
     :toConvert()||st.move==='mono'||st.move==='invent'?RES.map(k=>`<button id="c-${k}" data-k="${k}" style="--c:#183d4a;--t:#ece4d0" aria-label="${KINDS[k].name}"${st.move==='invent'&&!bank(k)?' disabled':''}>${chip(k,34)}${toConvert()?'2:1':''}</button>`).join(''):'';
   const free=st.free?.t,hint=st.phase==='over'?`{trophy} ${points(st.winner)} puanla kazandı`
-    :lock?'Oynuyor':st.offer?'{swap} Cevap bekleniyor':dis?`{bank} ${st.discard[0][1]} malzeme bırak`
+    :lock?'Oynuyor':armed&&sure(...armed.id.split('|'))?`{${armed.id.split('|')[0]}} Onay için tekrar dokun`:st.offer?'{swap} Cevap bekleniyor':dis?`{bank} ${st.discard[0][1]} malzeme bırak`
     :st.move==='mono'?'{mono} Toplanacak malzemeyi seç'
     :st.move==='invent'?`{invent} ${st.free.n} malzeme seç`
     :st.move==='free'?`{${free==='road'?'road2':free}} ${free==='road'?st.free.n+' bedava yol koy':free==='house'?'Bedava kekini koy':'Bir kekini pasta yap'}`
@@ -666,22 +678,25 @@ const act=(name,...a)=>net?.role==='guest'?say({t:'act',v:net.v,a:[name,...a]}):
 $('hand').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k||locked())return;
   if(st.move==='discard'){if(st.players[st.discard[0][0]].hand[k])act('drop',k);return}
   if(active())openDeal(k)};
-// Takas ekranı: üst sıra verilecekler, alt sıra istenenler.
+// Takas ekranı: üst sıra (−) verilecekler, alt sıra (+) istenenler. Her dokunuş bir artırır, sınıra gelince sıfırlanır.
 let basket=null;
-const shut=()=>{basket=null;$('trade').close()};
-const openDeal=k=>{basket={g:{},w:{}};basket[me().hand[k]?'g':'w'][k]=1;drawDeal();$('trade').showModal()};
+const dock=(el,cls,from)=>{const g=$('game');if(el.hidden){el.style.setProperty('--h',$('dev').getBoundingClientRect().bottom-$(from).getBoundingClientRect().top+'px');el.hidden=false;g.classList.add(cls)}};
+const undock=(el,cls)=>{el.hidden=true;$('game').classList.remove(cls)};
+const shut=()=>{basket=null;undock($('trade'),'trading')};
+const openDeal=k=>{basket={g:{},w:{}};basket[me().hand[k]?'g':'w'][k]=1;dock($('trade'),'trading','hand');drawDeal()};
 const drawDeal=()=>{
-  const {g,w}=basket,hand=me().hand;for(const k in g)if(g[k]>hand[k])g[k]=hand[k];
-  const row=(side,o,max,note)=>RES.map(k=>{const n=o[k]||0;return `<div class="${n?'has':''}"><button type="button" data-s="${side}" data-k="${k}" data-d="1" aria-label="${KINDS[k].name} ekle, seçilen ${n}"${n<max(k)?'':' disabled'}>${chip(k,38)}<b>${n||'+'}</b></button><small>${note(k)}</small><button type="button" class="less" data-s="${side}" data-k="${k}" data-d="-1" aria-label="${KINDS[k].name} azalt"${n?'':' disabled'}>−</button></div>`}).join('');
-  $('givers').innerHTML=row('g',g,k=>hand[k],k=>`${KINDS[k].name}<br>elinde ${hand[k]}`);$('takers').innerHTML=row('w',w,()=>9,k=>KINDS[k].name);
-  const u=units(g),kinds=RES.filter(k=>g[k]),short=RES.some(k=>w[k]>bank(k)),ok=fair(g,w)&&u===sum(w)&&!short;
-  $('dealnote').textContent=!sum(g)?'Vereceğin malzemeyi seç.':ok?'Kiler bu takası yapar.':u===null?`Kiler oranın: ${kinds.map(k=>`${rate(k)} ${KINDS[k].name}`).join(', ')} karşılığı 1 malzeme.`:short?'Kilerde istediğin kadar yok.':`Kilerden ${u} malzeme alabilirsin.`;
-  $('tobank').disabled=!ok;$('toall').disabled=!fair(g,w)};
-$('trade').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||!basket)return;const {s:side,k,d}=b.dataset,o=basket[side],z=basket[side==='g'?'w':'g'];
-  o[k]=Math.max(0,(o[k]||0)+ +d);if(!o[k])delete o[k];else delete z[k]; // aynı malzeme iki tarafta olamaz
-  drawDeal();document.querySelector(`#trade button[data-s="${side}"][data-k="${k}"][data-d="${d}"]`)?.focus()};
+  const {g,w}=basket,hand=me().hand;for(const k in g){g[k]=Math.min(g[k],hand[k]);if(!g[k])delete g[k]}
+  const row=(side,o,text,off)=>`<b class="${side==='g'?'minus':'plus'}" aria-hidden="true">${side==='g'?'−':'+'}</b>`+RES.map(k=>`<button type="button" class="${o[k]?'has':''}" data-s="${side}" data-k="${k}" aria-label="${KINDS[k].name} ${side==='g'?`ver, elinde ${hand[k]}, kiler oranı ${rate(k)}:1`:'al'}, seçilen ${o[k]||0}"${off(k)?' disabled':''}>${chip(k,28)}<span>${text(k)}</span></button>`).join('');
+  $('givers').innerHTML=row('g',g,k=>`${g[k]?g[k]+'/':''}${hand[k]}<small>${rate(k)}:1</small>`,k=>!hand[k]);$('takers').innerHTML=row('w',w,k=>w[k]||'',()=>false);
+  const u=units(g),kinds=RES.filter(k=>g[k]),ok=fair(g,w)&&u===sum(w)&&!RES.some(k=>w[k]>bank(k));
+  $('tobank').innerHTML=pic('bank',26)+(ok?pic('ok',22):!kinds.length?'':u?'+'+u:rate(kinds.find(k=>g[k]%rate(k)))+':1');
+  $('tobank').setAttribute('aria-label','Kilerle takas'+(ok?'':u&&kinds.length?`, ${u} malzeme alabilirsin`:', oran tutmuyor'));
+  $('toall').innerHTML=rivals().map(p=>token(p,22)).join('')+' ?';$('tobank').disabled=!ok;$('toall').disabled=!fair(g,w)};
+$('trade').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||!basket)return;const {s:side,k}=b.dataset,o=basket[side],z=basket[side==='g'?'w':'g'];
+  o[k]=(o[k]||0)+1;if(o[k]>(side==='g'?me().hand[k]:9))delete o[k];else delete z[k]; // aynı malzeme iki tarafta olamaz
+  drawDeal();document.querySelector(`#trade button[data-s="${side}"][data-k="${k}"]`)?.focus()};
 $('tobank').onclick=()=>{const {g,w}=basket;shut();act('bankSwap',g,w)};$('toall').onclick=()=>{const {g,w}=basket;shut();act('propose',g,w)};
-$('nodeal').onclick=shut;$('trade').onclose=()=>basket=null;
+$('nodeal').onclick=shut;$('redeal').onclick=()=>{basket={g:{},w:{}};drawDeal()};
 // Sorulan takas: herkes görür, cevabı ilgili oyuncunun cihazı verir.
 $('offer').onclick=e=>{const b=e.target.closest('button');if(!b||!st.offer)return;if(b.dataset.p===undefined)return act('cancelOffer');
   const p=+b.dataset.p,yes=b.dataset.y==='1',id=st.offer.id;if(net?.role==='guest'){for(const x of $('offer').querySelectorAll('button'))x.disabled=true;say({t:'act',v:net.v,a:['answer',yes,id]})}else answer(p,yes,id)};
@@ -690,7 +705,9 @@ $('choice').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d||locke
   else if(st.move==='steal')act('rob',+d.p)};
 $('dev').onclick=e=>{const b=e.target.closest('button');if(!b||locked())return;if(b.id==='draw')act('drawCard');else act('playDev',b.dataset.k)};
 const place=e=>{if(locked())return;const h=e.target.closest('.pick')?.dataset.h;if(h!==undefined&&st.move)return act('moveMan',+h);
-  const g=nearest(e),k=g?.dataset.s;if(!k)return;
+  const g=nearest(e),k=g?.dataset.s;if(!k){if(armed){armed=null;draw()}return}
+  const t=g.dataset.t;if(!sure(t,k)){armed={id:`${t}|${k}`,at:st.log.length};return draw()}
+  armed=null;
   if(st.phase==='setup')return toConvert()||act('setup',k);
   if(st.move==='free')return act('layFree',k);
   act('buildAt',g.dataset.t,k)};
@@ -727,7 +744,7 @@ $('map').onpointermove=e=>{
   view.x-=(bx-ax)*u;view.y-=(by-ay)*u;zoomAt(gap()/Math.max(1,g),bx,by)};
 $('map').onpointerup=$('map').onpointercancel=e=>fingers.delete(e.pointerId);
 $('map').addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
-$('tobank').innerHTML=pic('bank',24)+' Kilerle takas';$('toall').innerHTML=pic('human',24)+' Oyunculara sor';$('zin').innerHTML=pic('plus',22);$('zout').innerHTML=pic('minus',22);
+$('nodeal').innerHTML=pic('no',24);$('redeal').innerHTML=pic('undo',22);$('zin').innerHTML=pic('plus',22);$('zout').innerHTML=pic('minus',22);
 $('zin').onclick=()=>zoomMid(1.5);$('zout').onclick=()=>zoomMid(1/1.5);
 addEventListener('resize',look);
 // iPhone'da iki parmak yalnızca haritayı büyütür; sayfanın kendisi büyüyüp öyle kalmasın.
@@ -742,7 +759,7 @@ const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['s
   ['road','Bisküvi yolu',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Kek',costs('house')+'Zardan 1 malzeme getirir.'],['tower','Katlı pasta',costs('tower')+'Kekin yerine yapılır, zardan 2 malzeme getirir.'],
   ['thief','Hırsız',`8 gelince oynar, durduğu yer malzeme vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','6 gelince oynar, altıgeni hırsızdan korur.'],
   ['mono','Monopol',DEV.mono.help],['invent','İcat',DEV.invent.help],['road2',DEV.road.name,DEV.road.help],
-  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['swap','Takas','Zardan sonra elindeki bir malzemeye dokun. Kiler 4 aynı malzemeye 1 verir, pazar tezgâhı oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kiler','Yığın alçaldıkça kilerdeki malzeme azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
+  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir malzemeye dokun: − sırası verdiklerin, + sırası aldıkların. Kiler 4 aynı malzemeye 1 verir, pazar tezgâhı oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kiler','Yığın alçaldıkça kilerdeki malzeme azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
   .map(([k,n,t])=>`<dt>${KINDS[k]?chip(k,36):pic(k,36)}</dt><dd><b>${n}</b>${t}</dd>`).join('');
 $('logb').innerHTML='<svg class="i" width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-38-28H-30M-38 0H-30M-38 28H-30M-12-28H38M-12 0H38M-12 28H38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
 $('logb').onclick=()=>{ // en yeni hamle üstte
@@ -894,7 +911,7 @@ $('leave').onclick=()=>{home();$('new').close()};
 $('mix').onclick=()=>{netNote='';lobby();$('new').showModal()};
 $('new').oncancel=e=>{if(net&&!net.playing)e.preventDefault()};
 // ---- Süre
-const showClock=()=>{const t=left(),el=$('clock');el.hidden=t===null;if(t!==null){const n=Math.ceil(t/1000);el.textContent=n;el.classList.toggle('hot',n<=10)}};
+const showClock=()=>{const t=left(),n=Math.ceil(t/1000);for(const el of [$('clock'),$('clock2')]){el.hidden=t===null;el.textContent=n;el.classList.toggle('hot',n<=10)}};
 let hidden=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden=Date.now();else if(hidden){if(due&&!net)due+=Date.now()-hidden;hidden=0}}); // telefondaki oyunda arka planda süre durur
 setInterval(()=>{netTick();stayOn();showClock();
   if(!net&&$('new').open&&due)due+=500;
