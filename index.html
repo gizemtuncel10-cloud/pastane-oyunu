@@ -145,7 +145,7 @@ const BANK=19; // kasadaki her hammaddeden toplam adet
 const WIN=11,POINTS={house:1,tower:2},BONUS=2,MIN_THIEVES=3,MIN_ROAD=6,HAND_LIMIT=8;
 const DEV={
   thief:{name:'Hırsız',count:10,help:'Hırsızı taşı, 8 ve fazla hammaddesi olan rakipler yarısını bırakır.'},
-  police:{name:'Polis',count:4,help:'Polisi istediğin altıgene koy, hırsızı oradan kovar.'},
+  police:{name:'Polis',count:4,help:'Polisi bir altıgene koy, orayı hırsızdan bir kez korur.'},
   mono:{name:'Monopol',count:2,help:'Bir hammaddeyi herkesten topla.'},
   invent:{name:'İcat',count:3,help:'Kasadan 2 hammadde al.'},
   road:{name:'Çifte yol',count:3,help:'Bedava 2 yol yap.'},
@@ -176,7 +176,8 @@ for(const {q,r} of CELLS){
 const valid=(a,d)=>Array.isArray(a)&&[...a].sort().join()===[...d].sort().join();
 // Aynı sayılar komşu altıgenlere gelmez; uygun dağılım çıkana kadar yeniden karıştırılır.
 const PAIRS=Object.values(SIDES).filter(t=>t.length===2).map(t=>t.map(x=>x.tile));
-const deal=b=>{for(;;){const n=shuffle([...NUMS]),d=b.map(k=>k==='X'?null:n.pop());if(PAIRS.every(([i,j])=>d[i]!==d[j]))return d}};
+const hot=n=>n===6||n===8;
+const deal=b=>{for(;;){const n=shuffle([...NUMS]),d=b.map(k=>k==='X'?null:n.pop());if(PAIRS.every(([i,j])=>d[i]!==d[j]&&!(hot(d[i])&&hot(d[j]))))return d}}; // aynı sayılar ve 6 ile 8 yan yana gelmez
 // Kıyıdaki 30 kenardan 9'u liman; aralıklar 3-3-4, böylece hiçbir köşe iki limana değmez.
 const mid=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
 const COAST=Object.keys(SIDES).filter(k=>SIDES[k].length===1).sort((a,b)=>{const p=mid(a),q=mid(b);return Math.atan2(p.y,p.x)-Math.atan2(q.y,q.x)});
@@ -293,7 +294,7 @@ const tileName=i=>KINDS[st.board[i]].name+(st.nums[i]?' '+st.nums[i]:'');
 // Hırsız polisin altıgenine giremez; polis boş altıgene konmaz. İkisi de yerinde kalamaz.
 // Koruma açıksa hırsız, 2 puanı geçmemiş bir rakibin yapısına komşu altıgene konamaz.
 const weak=i=>st.shield&&CORNERS[i].some(v=>{const t=st.towns[v];return t&&t.p!==st.turn&&points(t.p)<=2});
-const targets=()=>['thief','police'].includes(st.move)?CELLS.map((_,i)=>i).filter(i=>i!==st.police&&(st.move==='thief'?i!==st.thief&&!weak(i):i!==blank())):[];
+const targets=()=>['thief','police'].includes(st.move)?CELLS.map((_,i)=>i).filter(i=>st.move==='thief'?i!==st.thief&&!weak(i):i!==st.police&&i!==blank()):[];
 const stuck=()=>{if(st.move==='thief'&&!targets().length){st.move=null;msg+=(msg?'\n':'')+'{thief} Hırsızı koyacak yer yok, yerinde kaldı'}};
 // Hırsızın altıgenine komşu, elinde hammadde olan rakipler.
 const victims=()=>st.thief===blank()?[]:[...new Set(CORNERS[st.thief].map(v=>st.towns[v]?.p))].filter(p=>p!==undefined&&p!==st.turn&&total(p));
@@ -331,6 +332,8 @@ const pick=k=>{if(!RES.includes(k))return;
 const moveMan=i=>{if(!targets().includes(i))return;const m=st.move,bot=isBot()||auto,who=st.turn;let drawn=false;
   past.push(JSON.stringify(st));st.move=null;
   if(m==='police'){const hit=i===st.thief;st.police=i;if(hit)st.thief=blank();msg=`{police} Polisi taşıdı: ${tileTok(i)}${hit?'\n'+HOME:''}`}
+  else if(i===st.police){ // polis altıgeni bir kez korur: hırsız boş altıgene döner, polis haritadan çıkar
+    const home=st.thief===blank();st.thief=blank();st.police=null;msg=`{police} Polis korudu: ${tileTok(i)}\n${home?'{thief} Hırsız boş altıgende kaldı':HOME}`}
   else{
     st.thief=i;msg=`{thief} Hırsızı taşıdı: ${tileTok(i)}`;const vs=victims();
     if(vs.length>1)st.move='steal';
@@ -630,7 +633,7 @@ const botStep=()=>{
   if(toConvert())return convert(top(RES,k=>inc[k]));
   if(st.phase==='setup'){const [t,ks]=setupSpots();return setup(t==='road'?bestRoad(ks,st.last):spot(t,ks))}
   const mineOn=i=>CORNERS[i].reduce((a,v)=>a+(st.towns[v]?.p===p?YIELD[st.towns[v].t]:0),0);
-  if(st.move==='thief')return moveMan(fuzzy(targets(),i=>CORNERS[i].reduce((a,v)=>{const t=st.towns[v];return a+(!t?0:t.p===p?-100:YIELD[t.t]*pip(i)*(1+points(t.p)/(hard?3:5)))},0)));
+  if(st.move==='thief')return moveMan(fuzzy(targets(),i=>(i===st.police?.5:1)*CORNERS[i].reduce((a,v)=>{const t=st.towns[v];return a+(!t?0:t.p===p?-100:YIELD[t.t]*pip(i)*(1+points(t.p)/(hard?3:5)))},0)));
   if(st.move==='steal')return rob(fuzzy(victims(),q=>points(q)+total(q)/10));
   if(st.move==='police')return moveMan(top(targets(),i=>mineOn(i)*(pip(i)+(i===st.thief?50:0))));
   if(!st.rolled&&!st.move){trades=0;mood=Math.random();
@@ -749,7 +752,7 @@ $('bankh').innerHTML=pic('bank',16)+'Kasadaki stok<span id="goal" aria-label="Bi
 const costs=b=>`<span>${Object.entries(BUILD[b].cost).flatMap(([k,n])=>Array(n).fill(chip(k,24))).join('')}</span> `;
 const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['star','Puan',`${st.win} puana ilk ulaşan kazanır. Ev 1, gökdelen 2.`],['cards','Eldeki hammadde',''],['card','Gelişim kartı',costs('card')+'Turda en çok 1 tane oynanır.'],
   ['road','Yol',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Ev',costs('house')+'Zardan 1 hammadde getirir.'],['tower','Gökdelen',costs('tower')+'Evin yerine yapılır, zardan 2 hammadde getirir.'],
-  ['thief','Hırsız',`7 gelince oynar, durduğu yer hammadde vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','Yalnızca kartla oynar. Durduğu altıgene hırsız giremez, hırsızın üstüne giderse onu boş altıgene yollar.'],
+  ['thief','Hırsız',`7 gelince oynar, durduğu yer hammadde vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','Yalnızca kartla oynar. Durduğu altıgeni hırsızdan bir kez korur: hırsız boş altıgene döner, polis haritadan çıkar.'],
   ['mono','Monopol',DEV.mono.help],['invent','İcat',DEV.invent.help],['road2',DEV.road.name,DEV.road.help],
   ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir hammaddeye dokun: − sırası verdiklerin, + sırası aldıkların. Kasa 4 aynı hammaddeye 1 verir, liman oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kasa','Yığın alçaldıkça kasadaki hammadde azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
   .map(([k,n,t])=>`<dt>${KINDS[k]?chip(k,36):pic(k,36)}</dt><dd><b>${n}</b>${t}</dd>`).join('');
