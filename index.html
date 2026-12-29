@@ -94,9 +94,9 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <div id="game"><div id="top"><section id="bank" aria-labelledby="bankh"><h2 id="bankh"></h2><div id="kinds"></div></section><button id="logb" aria-label="Oyun günlüğü"></button><button id="help" aria-label="Yardım">?</button><button id="mix" aria-label="Yeni oyun"></button></div>
 <div id="players"></div>
 <div id="stage"><svg id="map" viewBox="-456 -450 912 900" role="group"></svg><div id="link" role="status" hidden></div><div id="cast" aria-hidden="true" hidden></div><div id="toast" role="status"></div><div id="zoom"><button id="zin" aria-label="Yakınlaştır"></button><button id="zout" aria-label="Uzaklaştır"></button></div><div id="choice" role="group"></div></div>
-<div id="hand" role="group" aria-label="Malzemelerin"></div>
+<div id="hand" role="group" aria-label="Hammaddelerin"></div>
 <div id="turn"><h2 id="who"></h2><b id="clock" role="timer" hidden></b><p id="msg"></p><button id="undo" aria-label="Geri al"></button><div id="dice" role="img"></div><button id="roll" aria-label="Zar at"></button><button id="next" aria-label="Sırayı geçir"></button></div>
-<div id="dev" role="group" aria-label="Gizli tarifler"></div>
+<div id="dev" role="group" aria-label="Gelişim kartları"></div>
 <div id="trade" class="dock" role="group" aria-label="Takas" hidden><div class="goods" id="givers"></div><div class="goods" id="takers"></div><div class="acts"><button id="nodeal" type="button" aria-label="Vazgeç"></button><button id="redeal" type="button" aria-label="Seçimi sil"></button><b id="clock2" hidden></b><button id="tobank" type="button"></button><button id="toall" type="button" aria-label="Oyunculara sor"></button></div></div>
 <div id="offer" class="dock" role="group" aria-label="Takas teklifi" hidden></div></div>
 </main>
@@ -114,13 +114,13 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <dialog id="logd" aria-label="Oyun günlüğü"><ol id="log"></ol><button id="nolog">Kapat</button></dialog>
 <dialog id="helpd" aria-labelledby="helph"><h2 id="helph">Ne ne demek?</h2><dl id="helpl"></dl><button id="nohelp">Tamam</button></dialog>
 <script>{
-// Malzemeler: ad, çizim, adet ve renkler yalnızca buradan değişir.
+// Hammaddeler: ad, çizim, adet ve renkler yalnızca buradan değişir.
 const KINDS={ // art: -50..50 alanında çizim
-  A:{name:'Un',count:4,color:'#4a7550',dark:'#1f3a25',art:'<path d="M-26 42Q-34 12-23-14L-28-36Q0-43 28-36L23-14Q34 12 26 42Z" fill="#eae5d8" stroke="#1f3a25" stroke-width="6" stroke-linejoin="round"/><path d="M-23-15H23M0 32V2M0 26Q-13 24-13 12M0 26Q13 24 13 12M0 12Q-9 8-9-1M0 12Q9 8 9-1" fill="none" stroke="#1f3a25" stroke-width="5" stroke-linecap="round"/>'},
-  B:{name:'Yağ',count:3,color:'#dcb954',dark:'#5f4a12',art:'<g stroke="#5f4a12" stroke-width="6" stroke-linejoin="round"><path d="M-42-6-22-28H42L24-6Z" fill="#ede1b8"/><path d="M-42-6H24V28H-42Z" fill="#d9bd68"/><path d="M24-6 42-28V6L24 28Z" fill="#c2a24c"/></g>'},
-  C:{name:'Yumurta',count:4,color:'#a2be7c',dark:'#3f5a24',art:'<path d="M0-42C19-42 34-12 34 9A34 33 0 0 1-34 9C-34-12-19-42 0-42Z" fill="#ece6d6" stroke="#3f5a24" stroke-width="6"/><circle cy="10" r="16" fill="#dba95a"/>'},
-  D:{name:'Şeker',count:4,color:'#a0a5a8',dark:'#43494d',art:'<g fill="#ece8de" stroke="#43494d" stroke-width="6"><rect x="-18" y="-36" width="36" height="36" rx="6"/><rect x="-38" y="0" width="36" height="36" rx="6"/><rect x="2" y="0" width="36" height="36" rx="6"/></g>'},
-  E:{name:'Çikolata',count:3,color:'#b4623f',dark:'#4c2314',art:'<rect x="-29" y="-42" width="58" height="84" rx="7" fill="#63392a" stroke="#4c2314" stroke-width="6"/><path d="M0-40V40M-27-14H27M-27 14H27" stroke="#4c2314" stroke-width="5"/>'},
+  A:{name:'Odun',count:4,color:'#4a7550',dark:'#1f3a25',art:'<g stroke="#2c1c0e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-30-18H28A12 12 0 0 1 28 6H-30Z" fill="#9a6a42"/><path d="M-38 8H34A13 13 0 0 1 34 34H-38Z" fill="#83562f"/><path d="M-6-6H12M-12 21H16" fill="none"/><circle cx="-28" cy="-6" r="13" fill="#e6cda2"/><circle cx="-30" cy="21" r="14" fill="#e6cda2"/><circle cx="-28" cy="-6" r="4.5" fill="none"/><circle cx="-30" cy="21" r="5" fill="none"/></g>'},
+  B:{name:'Tuğla',count:3,color:'#b4623f',dark:'#4c2314',art:'<g stroke="#4c2314" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-34" width="36" height="20" rx="2" fill="#efb596"/><rect x="-38" y="-12" width="36" height="20" rx="2" fill="#e39c78"/><rect x="2" y="-12" width="36" height="20" rx="2" fill="#efb596"/><rect x="-18" y="10" width="36" height="20" rx="2" fill="#e39c78"/><path d="M-22 10H-46V30H-22ZM22 10H46V30H22Z" fill="#efb596"/></g>'},
+  C:{name:'Koyun',count:4,color:'#a2be7c',dark:'#3f5a24',art:'<g stroke="#33302b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-16 18V36M-2 20V36M14 20V36M26 16V36" stroke-width="8"/><path d="M-22 20C-36 20-38 4-28-1C-32-16-14-24-6-17C0-29 18-28 20-16C34-20 42-4 34 4C40 14 30 23 20 19C12 26 2 26-4 21C-10 26-18 26-22 20Z" fill="#efe9da"/><path d="M-24-14C-32-20-46-14-45-2C-44 8-36 12-29 9C-22 6-20-8-24-14Z" fill="#4a4540"/><path d="M-25-13Q-18-20-14-12" fill="#4a4540"/></g><circle cx="-36" cy="-4" r="3" fill="#efe9da"/>'},
+  D:{name:'Saman',count:4,color:'#dcb954',dark:'#5f4a12',art:'<g stroke="#5f4a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 6L-34-30Q-24-42-16-36Q-10-46 0-44Q10-46 16-36Q24-42 34-30L10 6L26 38H-26Z" fill="#f3e4b0"/><path d="M-6 2-18-30M0 0V-36M6 2 18-30M-5 16-12 36M0 16V36M5 16 12 36" fill="none" stroke-width="4"/><path d="M-14 2H14V14H-14Z" fill="#a9743a"/></g>'},
+  E:{name:'Taş',count:3,color:'#a0a5a8',dark:'#43494d',art:'<g stroke="#3a4045" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 6L-14-24 6-36 24-22 26 8Z" fill="#dfe1df"/><path d="M-44 34L-40 8-22-2-2 10 2 34Z" fill="#c9cdcd"/><path d="M0 34L4 10 24 0 42 12 45 34Z" fill="#dfe1df"/><path d="M-14-24 2-14 6-36M2-14 4 4M-40 8-22 16-2 10M-22 16-20 32M4 10 24 18 42 12M24 18 24 32" fill="none" stroke-width="3.5"/></g>'},
   X:{name:'Boş',count:1,color:'#d8c7a6',dark:'#94815c',empty:true}
 };
 const RES=['A','B','C','D','E'];
@@ -131,40 +131,39 @@ const PLAYERS=[
   {name:'Kahve',in:'de',color:'#54321f',text:'#f0eadb',line:'#22130a'}
 ];
 const BUILD={
-  road:{name:'Bisküvi yolu',cost:{A:1,B:1}},
-  house:{name:'Kek',cost:{A:1,B:1,C:1,D:1}},
-  tower:{name:'Katlı pasta',cost:{D:2,E:3}},
-  card:{name:'Gizli tarif',cost:{C:1,D:1,E:1}}
+  road:{name:'Yol',cost:{A:1,B:1}},
+  house:{name:'Ev',cost:{A:1,B:1,C:1,D:1}},
+  tower:{name:'Gökdelen',cost:{D:2,E:3}},
+  card:{name:'Gelişim kartı',cost:{C:1,D:1,E:1}}
 };
 // Limanlar: 5 özel (2:1) ve 4 genel (3:1).
 const PORTS=[...RES,'*','*','*','*'];
 const SETUP_GAIN=1; // başlangıçta komşu altıgen başına
 const YIELD={house:1,tower:2};
-const KITCHEN=4,ASK_TIME=5000; // kilerle genel takas oranı; oyunculara sorulan takasın süresi
+const KITCHEN=4,ASK_TIME=5000; // kasayla genel takas oranı; oyunculara sorulan takasın süresi
 const BANK=19; // kasadaki her hammaddeden toplam adet
 const WIN=11,POINTS={house:1,tower:2},BONUS=2,MIN_THIEVES=3,MIN_ROAD=6,HAND_LIMIT=8;
 const DEV={
-  thief:{name:'Hırsız',count:10,help:'Hırsızı taşı, 8 ve fazla malzemesi olan rakipler yarısını bırakır.'},
-  police:{name:'Polis',count:4,help:'Polisi istediğin altıgene taşı.'},
-  mono:{name:'Monopol',count:2,help:'Bir malzemeyi herkesten topla.'},
-  invent:{name:'İcat',count:3,help:'Kilerden 2 malzeme al.'},
-  road:{name:'Çifte bisküvi',count:3,help:'Bedava 2 bisküvi yolu yap.'},
-  tower:{name:'Pasta ustası',count:2,help:'Bir kekini bedava katlı pasta yap.'},
-  house:{name:'Bedava kek',count:2,help:'Uygun bir yere bedava kek yap.'},
+  thief:{name:'Hırsız',count:10,help:'Hırsızı taşı, 8 ve fazla hammaddesi olan rakipler yarısını bırakır.'},
+  police:{name:'Polis',count:4,help:'Polisi istediğin altıgene koy, hırsızı oradan kovar.'},
+  mono:{name:'Monopol',count:2,help:'Bir hammaddeyi herkesten topla.'},
+  invent:{name:'İcat',count:3,help:'Kasadan 2 hammadde al.'},
+  road:{name:'Çifte yol',count:3,help:'Bedava 2 yol yap.'},
+  tower:{name:'Bedava gökdelen',count:2,help:'Bir evini bedava gökdelen yap.'},
+  house:{name:'Bedava ev',count:2,help:'Uygun bir yere bedava ev yap.'},
   point:{name:'Ekstra 1 puan',count:4}
 };
-// 6 ve 8 karolarda yok: zarda 6 polisi, 8 hırsızı oynatır. 7'den üç, 12'den bir, diğerlerinden ikişer.
-const NUMS=[2,2,3,3,4,4,5,5,7,7,7,9,9,10,10,11,11,12];
-const OLD_NUMS=[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
-const THIEF_ROLL=8,POLICE_ROLL=6;
+// 7 karolarda yok, hırsızı oynatır. 2 ve 12'den bir, diğerlerinden ikişer. Polis yalnızca kartla oynar.
+const NUMS=[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
+const THIEF_ROLL=7;
 // 3-4-5-4-3 dizilim, eksenel (q, r) koordinatlar.
 const CELLS=[];
 for(let r=-2;r<=2;r++)for(let q=Math.max(-2,-2-r);q<=Math.min(2,2-r);q++)CELLS.push({q,r});
-const S=100,KEY='hammadde-haritasi',$=i=>document.getElementById(i);
+const S=100,KEY='hammadde-haritasi-2',$=i=>document.getElementById(i);
 const hex=s=>[...Array(6)].map((_,i)=>{const a=Math.PI/3*i;return (s*Math.cos(a)).toFixed(1)+','+(s*Math.sin(a)).toFixed(1)}).join(' ');
 const deck=()=>Object.entries(KINDS).flatMap(([k,v])=>Array(v.count).fill(k));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// Köşeler (house: kek, tower: katlı pasta) ve kenarlar (road: bisküvi yolu) karolardan türetilir.
+// Köşeler (house: ev, tower: gökdelen) ve kenarlar (road: yol) karolardan türetilir.
 const VERTS={},EDGES={},CORNERS=[],SIDES={},CENTER=[]; // anahtarlar sivri tepeli yerleşimden gelir, çizim 30° döner
 const turn30=({x,y})=>({x:x*Math.sqrt(3)/2-y/2,y:x/2+y*Math.sqrt(3)/2});
 for(const {q,r} of CELLS){
@@ -195,15 +194,10 @@ const fresh=(b,n=deal(b),o=opts)=>({bots:o.seats.map(s=>s in LEVELS?s:false),off
   step:0,last:null,dice:null,rolled:false,thief:b.indexOf('X'),police:null,move:null,conv:{},free:null,discard:[],deck:devDeck(),army:null,longest:null,len:[0,0,0,0],winner:null,played:false,drawn:{},roads:{},towns:{},players:PLAYERS.map(()=>({hand:{A:0,B:0,C:0,D:0,E:0},dev:{},vp:0,thieves:0}))});
 let picked=null,msg='',past=[],st,net=null,netNote='',due=0,auto=false;
 try{st=JSON.parse(localStorage.getItem(KEY))}catch{}
-if(valid(st?.nums?.filter(n=>n!==null),OLD_NUMS)&&valid(st.board,deck())){ // hırsızsız sürüm: oyun sürer, 6 ve 8'ler değişir
-  const n=shuffle([7,7,7,2]);st.nums=st.nums.map(x=>x===6||x===8?n.pop():x);
-  st.thief=st.board.indexOf('X');st.police=st.move=null;
-}
-if(valid(st,deck()))st=fresh(st); // ilk sürüm yalnızca karo dizisini saklıyordu
-else if(!st||!valid(st.board,deck())||!valid(st.nums?.filter(n=>n!==null),NUMS))st=fresh(shuffle(deck()));
+if(!st||!valid(st.board,deck())||!valid(st.nums?.filter(n=>n!==null),NUMS))st=fresh(shuffle(deck()));
 else if(!valid(st.ports,PORTS)||!st.phase)st=fresh(st.board,st.nums); // limansız sürüm: harita kalır
 st.bots??=[false,false,false,false];st.bots=st.bots.map(b=>b===true?'mid':b);st.off??=[false,false,false,false];st.away??=[false,false,false,false];st.win??=WIN;st.secs??=0;st.shield??=false;st.n??=0;st.log=(st.log||[]).filter(t=>t.includes('{'));st.played??=false;st.drawn??={}; // bu tur kart oynandı mı, bu tur çekilenler
-st.conv??={}; // katlı pastayla dönüştürülen 3:1 tezgâhlar: köşe -> malzeme
+st.conv??={}; // gökdelenle dönüştürülen 3:1 limanlar: köşe -> hammadde
 // En uzun ardışık yol: aynı yol parçasından iki kez geçmeden.
 const longest=p=>{
   const adj={},es=Object.keys(st.roads).filter(e=>st.roads[e]===p),used=new Set();let best=0,steps=0;
@@ -257,19 +251,19 @@ const pay=b=>{for(const [k,n] of Object.entries(BUILD[b].cost))me().hand[k]-=n};
 
 const portAt=v=>PORT_EDGES.findIndex(e=>EDGES[e].includes(v));
 const portTile=i=>SIDES[PORT_EDGES[i]][0].tile;
-// Sırası gelenin 3:1 tezgâhtaki, türü henüz seçilmemiş katlı pastası.
+// Sırası gelenin 3:1 limantaki, türü henüz seçilmemiş gökdelensı.
 const toConvert=()=>st.phase==='order'||st.phase==='over'?undefined:Object.keys(st.towns).find(v=>st.towns[v].p===st.turn&&st.towns[v].t==='tower'&&st.ports[portAt(v)]==='*'&&!st.conv[v]);
 // Bir köşedeki yapının limandan sağladığı oranlar: {hammadde: oran}
 const deals=v=>{
   const i=portAt(v),t=st.towns[v];if(i<0||!t)return {};
   const kind=st.ports[i],home=st.board[portTile(i)];
   const base=kind==='*'?Object.fromEntries(RES.map(k=>[k,3])):{[kind]:2},thief=st.thief===portTile(i);
-  if(t.t==='tower'){ // hırsız katlı pastalı tezgâhı kapatamaz, yalnızca bonusunu kaldırır
+  if(t.t==='tower'){ // hırsız gökdelenli limanı kapatamaz, yalnızca bonusunu kaldırır
     if(thief)return base;
     if(kind==='*')return st.conv[v]?{[st.conv[v]]:2}:{};
     return home===kind?{[kind]:1}:home==='X'?base:{...base,[home]:2}}
   return thief?{}:base};
-const rate=(k,p=st.turn)=>Math.min(KITCHEN,...Object.keys(st.towns).filter(v=>st.towns[v].p===p).map(v=>deals(v)[k]).filter(Boolean)); // tezgâh yoksa kiler 4:1 verir
+const rate=(k,p=st.turn)=>Math.min(KITCHEN,...Object.keys(st.towns).filter(v=>st.towns[v].p===p).map(v=>deals(v)[k]).filter(Boolean)); // liman yoksa kasa 4:1 verir
 // Yerleşim kuralları: yapılar arasında en az iki kenar; yol ve ev kendi ağına bağlı.
 const beside=v=>Object.values(EDGES).filter(e=>e.includes(v)).map(e=>e[0]===v?e[1]:e[0]);
 const roomy=v=>!st.towns[v]&&!beside(v).some(w=>st.towns[w]);
@@ -289,9 +283,9 @@ const produce=sum=>{
   // Kasa bir hammaddede herkese yetmiyorsa o hammaddeyi kimse almaz.
   const lack=RES.filter(k=>gain.reduce((a,g)=>a+(g[k]||0),0)>bank(k));
   gain.forEach((g,p)=>{for(const k of lack)delete g[k];collect(p,g)});
-  const short=lack.length?`{bank} Kilerde yetmedi, kimse almadı: ${lack.map(k=>`{${k}}`).join(' ')}`:'';
+  const short=lack.length?`{bank} Kasada yetmedi, kimse almadı: ${lack.map(k=>`{${k}}`).join(' ')}`:'';
   const out=gain.map((g,p)=>list(g)&&pt(p)+' '+list(g)).filter(Boolean).map(x=>'\n'+x).join('');
-  return ROLLED+sum+(out||short?out:'\n{cards} Kimse malzeme almadı')+(short&&'\n'+short)+(st.nums[st.thief]===sum?`\n{thief} Hırsız yüzünden malzeme vermedi: ${tileTok(st.thief)}`:'')};
+  return ROLLED+sum+(out||short?out:'\n{cards} Kimse hammadde almadı')+(short&&'\n'+short)+(st.nums[st.thief]===sum?`\n{thief} Hırsız yüzünden hammadde vermedi: ${tileTok(st.thief)}`:'')};
 const blank=()=>st.board.indexOf('X');
 const tileTok=i=>st.nums[i]?`{${st.board[i]}} ${st.nums[i]}`:'{empty} boş altıgen';
 const HOME='{thief} Hırsız boş altıgene döndü';
@@ -301,17 +295,17 @@ const tileName=i=>KINDS[st.board[i]].name+(st.nums[i]?' '+st.nums[i]:'');
 const weak=i=>st.shield&&CORNERS[i].some(v=>{const t=st.towns[v];return t&&t.p!==st.turn&&points(t.p)<=2});
 const targets=()=>['thief','police'].includes(st.move)?CELLS.map((_,i)=>i).filter(i=>i!==st.police&&(st.move==='thief'?i!==st.thief&&!weak(i):i!==blank())):[];
 const stuck=()=>{if(st.move==='thief'&&!targets().length){st.move=null;msg+=(msg?'\n':'')+'{thief} Hırsızı koyacak yer yok, yerinde kaldı'}};
-// Hırsızın altıgenine komşu, elinde malzeme olan rakipler.
+// Hırsızın altıgenine komşu, elinde hammadde olan rakipler.
 const victims=()=>st.thief===blank()?[]:[...new Set(CORNERS[st.thief].map(v=>st.towns[v]?.p))].filter(p=>p!==undefined&&p!==st.turn&&total(p));
 const steal=p=>{ // kimden çekileceği seçilir, hammadde rastgele gelir
   const pool=RES.flatMap(k=>Array(st.players[p].hand[k]).fill(k)),k=pool[Math.floor(Math.random()*pool.length)];
   st.players[p].hand[k]--;me().hand[k]++;st.move=null;
-  return `${pt(st.turn)} ${net?'1 malzeme':`1 {${k}}`} çaldı, kimden: ${pt(p)}`};
-// Hırsız oynanmadan önce 8 ve fazla malzemesi olanlar yarısını (aşağı yuvarlanır) kilere bırakır.
+  return `${pt(st.turn)} ${net?'1 hammadde':`1 {${k}}`} çaldı, kimden: ${pt(p)}`};
+// Hırsız oynanmadan önce 8 ve fazla hammaddesi olanlar yarısını (aşağı yuvarlanır) kasaya bırakır.
 const startThief=card=>{ // hırsız kartını oynayan kendisi bırakmaz
   st.discard=[0,1,2,3].map(i=>(st.turn+i)%4).filter(p=>total(p)>=HAND_LIMIT&&!(card&&p===st.turn)).map(p=>[p,Math.floor(total(p)/2)]);st.move=st.discard.length?'discard':'thief'};
 const drop=k=>st.move==='discard'&&RES.includes(k)&&st.players[st.discard[0][0]].hand[k]>0&&change(()=>{const d=st.discard[0],g=d[2]??={};st.players[d[0]].hand[k]--;g[k]=(g[k]||0)+1;
-  if(!--d[1]){st.discard.shift();msg=`${pt(d[0])} {bank} Kilere bıraktı: ${RES.filter(r=>g[r]).map(r=>`${g[r]} {${r}}`).join(', ')}`}
+  if(!--d[1]){st.discard.shift();msg=`${pt(d[0])} {bank} Kasaya bıraktı: ${RES.filter(r=>g[r]).map(r=>`${g[r]} {${r}}`).join(', ')}`}
   if(!st.discard.length)st.move='thief'});
 const lay=(t,k)=>{
   if(t!=='road'){st.towns[k]={p:st.turn,t};return}
@@ -333,7 +327,7 @@ const playDev=k=>{if(!Object.hasOwn(DEV,k)||!me().dev[k]||!usable(k))return;chan
 })};
 const pick=k=>{if(!RES.includes(k))return;
   if(st.move==='mono')change(()=>{let n=0;st.players.forEach((h,p)=>{if(p!==st.turn){n+=h.hand[k];h.hand[k]=0}});me().hand[k]+=n;st.move=null;msg=`{mono} Herkesten ${n} {${k}} topladı`});
-  else if(st.move==='invent'&&bank(k))change(()=>{me().hand[k]++;msg=`{invent} Kilerden 1 {${k}} aldı`;if(!--st.free.n||!RES.some(bank))st.move=st.free=null})};
+  else if(st.move==='invent'&&bank(k))change(()=>{me().hand[k]++;msg=`{invent} Kasadan 1 {${k}} aldı`;if(!--st.free.n||!RES.some(bank))st.move=st.free=null})};
 const moveMan=i=>{if(!targets().includes(i))return;const m=st.move,bot=isBot()||auto,who=st.turn;let drawn=false;
   past.push(JSON.stringify(st));st.move=null;
   if(m==='police'){const hit=i===st.thief;st.police=i;if(hit)st.thief=blank();msg=`{police} Polisi taşıdı: ${tileTok(i)}${hit?'\n'+HOME:''}`}
@@ -341,16 +335,14 @@ const moveMan=i=>{if(!targets().includes(i))return;const m=st.move,bot=isBot()||
     st.thief=i;msg=`{thief} Hırsızı taşıdı: ${tileTok(i)}`;const vs=victims();
     if(vs.length>1)st.move='steal';
     else if(vs.length){msg+='\n'+steal(vs[0]);drawn=true}
-    else if(i!==blank())msg+='\n{cards} Çalınacak malzeme yok'}
+    else if(i!==blank())msg+='\n{cards} Çalınacak hammadde yok'}
   note(who,who);if(drawn||bot)past=[];save();draw()};
 const seat=()=>{const n=st.order.length;return st.order[st.step<n?st.step:2*n-1-st.step]};
 const roll=()=>!toConvert()&&!st.move&&(st.phase==='order'||st.phase==='play'&&!st.rolled)&&change(()=>{
   const d=[0,0].map(()=>1+Math.floor(Math.random()*6)),sum=d[0]+d[1];st.dice=d;
   if(st.phase==='play'){st.rolled=true;
-    if(sum===THIEF_ROLL){startThief();msg=ROLLED+'8\n{thief} Hırsız geldi'+(st.discard.length?`\n{bank} ${HAND_LIMIT} ve fazla malzemesi olan yarısını bırakır`:'')}
-    else if(sum!==POLICE_ROLL)msg=produce(sum);
-    else if(st.thief===blank()){st.move='police';msg=ROLLED+'6\n{police} Polis geldi, yeni yerine taşınacak'}
-    else{st.police=st.thief;st.thief=blank();msg=`${ROLLED}6\n{police} Polis hırsızı kovdu: ${tileTok(st.police)}\n${HOME}`}
+    if(sum===THIEF_ROLL){startThief();msg=ROLLED+'7\n{thief} Hırsız geldi'+(st.discard.length?`\n{bank} ${HAND_LIMIT} ve fazla hammaddesi olan yarısını bırakır`:'')}
+    else msg=produce(sum)
     return}
   st.n++;st.rolls[st.turn]=sum;msg=`${pt(st.turn)} ${ROLLED}${sum}`;
   const next=st.queue[st.queue.indexOf(st.turn)+1];
@@ -363,19 +355,19 @@ const setup=k=>st.phase==='setup'&&!toConvert()&&setupSpots()[1].includes(k)&&ch
   const p=st.turn;
   if(st.last===null){
     st.towns[k]={p,t:'house'};st.last=k; // her ev, komşu altıgen başına 1 hammadde getirir
-    const g=list(collect(p,around(k)));msg=`${pt(p)} {house} Kek koydu${g?': '+g:''}`;
+    const g=list(collect(p,around(k)));msg=`${pt(p)} {house} Ev koydu${g?': '+g:''}`;
     return}
   lay('road',k);st.last=null;st.step++;
   if(st.step<2*st.order.length)st.turn=seat();else{st.phase='play';st.turn=st.order[0];st.dice=null;msg=''}
 });
 
-const HALO={road:"M-26-9H26Q31-9 31-4V4Q31 9 26 9H-26Q-31 9-31 4V-4Q-31-9-26-9Z",house:"M-25 5L-20 31H20L25 5Q35 2 33-9Q31-19 20-20Q16-35 0-35Q-16-35-20-20Q-31-19-33-9Q-35 2-25 5Z",tower:"M-37 35V8Q-37 3-32 3H-24V-20Q-24-25-19-25H19Q24-25 24-20V3H32Q37 3 37 8V35Z"};
+const HALO={road:"M-26-9H26Q31-9 31-4V4Q31 9 26 9H-26Q-31 9-31 4V-4Q-31-9-26-9Z",house:"M-27 32V2H-36L0-35 36 2H27V32Z",tower:"M-28 36V-6H-18V-32H-7L0-60 7-32H18V-6H28V36Z"};
 const halo=(t,p)=>`<path d="${HALO[t]}" fill="none" stroke="#f0eadb" stroke-width="12" stroke-linejoin="round"/>`;
 const cream='fill="#ece4d0"';
 const icon=(t,p)=>{const {color:c,line:l}=PLAYERS[p],body=`<path d="${HALO[t]}" fill="${c}" stroke="${l}" stroke-width="5" stroke-linejoin="round"/>`;
-  if(t==='road')return body+`<g ${cream}><circle cx="-19" r="3"/><circle cx="-6.5" r="3"/><circle cx="6.5" r="3"/><circle cx="19" r="3"/></g>`;
-  if(t==='house')return body+`<path d="M-25 5L-20 31H20L25 5Q19 11 12.5 5Q6 11 0 5Q-6 11-12.5 5Q-19 11-25 5Z" ${cream} stroke="${l}" stroke-width="4" stroke-linejoin="round"/><path d="M-9 14L-7 28M9 14L7 28" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M-17-9Q-14-22-3-25" fill="none" stroke="#ece4d0" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>`;
-  return body+`<path ${cream} d="M-20-21H20V-13Q15-5 10-13Q5-5 0-13Q-5-5-10-13Q-15-5-20-13ZM-33 7H33V15Q27 24 22 15Q16 24 11 15Q5 24 0 15Q-5 24-11 15Q-16 24-22 15Q-27 24-33 15Z"/><path d="M0-62 7-47 23-45 11-34 14-18 0-26-14-18-11-34-23-45-7-47Z" fill="#d9b252" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>`};
+  if(t==='road')return body+`<path d="M-20 0H-9M-5.5 0H5.5M9 0H20" stroke="#ece4d0" stroke-width="5"/>`;
+  if(t==='house')return body+`<path d="M-27 2 0-25 27 2" fill="none" stroke="#ece4d0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-7 32V13H7V32ZM-20 10H-12V19H-20ZM12 10H20V19H12Z" ${cream}/>`;
+  return body+`<path ${cream} d="M-12-26H-3V-18H-12ZM3-26H12V-18H3ZM-12-13H-3V-5H-12ZM3-13H12V-5H3ZM-22 1H-13V9H-22ZM-9 1H-1V9H-9ZM1 1H9V9H1ZM13 1H22V9H13ZM-22 15H-13V23H-22ZM13 15H22V23H13ZM-7 16H7V34H-7Z"/><path d="M0-60 7-32H-7Z" fill="#d9b252" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>`};
 const edgeTurn=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
 const edge=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return `translate(${(a.x+b.x)/2} ${(a.y+b.y)/2}) rotate(${edgeTurn(k)})`};
 const at=k=>`translate(${VERTS[k].x} ${VERTS[k].y})`;
@@ -392,7 +384,7 @@ const badge=(c,d,x=0,y=0,turn=0)=>`<g class="way badge" transform="translate(${x
 const sure=(t,k)=>armed?.id===`${t}|${k}`&&armed.at===st.log.length;
 const spotsOf=(type,ks,dot)=>ks.map((k,i)=>{const c=PLAYERS[st.turn].color,on=sure(type,k),road=type==='road';return `<g class="spot${on?' sure':''}" id="s-${type}-${k}" data-s="${k}" data-t="${type}" tabindex="0" role="button" aria-label="${BUILD[type].name}, yer ${i+1}${on?', onaylamak için tekrar dokun':''}" transform="${road?edge(k):at(k)} scale(${on&&road?1.15:.9})"><circle r="42" fill="transparent"/>`+(road?on?halo('road')+icon('road',st.turn)+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',0,0,-edgeTurn(k)):`<path class="way" d="M-22-8H22V8H-22Z" stroke="${c}"/>`
   :on?`<g transform="scale(1.11)">${halo(type)}${icon(type,st.turn)}</g>`+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',freeSide(k),-8)
-  :dot?'<circle class="dot" r="14"/>':type==='tower'?badge(c,'<path d="M-8 0H8M0-8V8"/>',freeSide(k),-8) // kek görünür kalır, yanında artı rozeti
+  :dot?'<circle class="dot" r="14"/>':type==='tower'?badge(c,'<path d="M-8 0H8M0-8V8"/>',freeSide(k),-8) // ev görünür kalır, yanında artı rozeti
   :`<path class="way new" d="${HALO[type]}" stroke="${c}"/><path d="M-10 0h20m-10-10v20" stroke="${c}" stroke-width="7"/>`)+'</g>'}).join('');
 const spots=()=>{
   if(locked())return '';
@@ -411,22 +403,22 @@ const port=(e,i)=>{
   const shut=own?.t==='house'&&thief,one=own?.t==='tower'&&!thief&&home===st.ports[i];
   return `<g class="port">${EDGES[e].map(v=>`<path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#5b3a1c" stroke-width="11"/><path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#a98357" stroke-width="11" stroke-dasharray="7 3"/>`).join('')}
 <g transform="translate(${x} ${y}) scale(.95)"><circle r="37" fill="${own?PLAYERS[own.p].color:'#5b3a1c'}"/><circle r="30" fill="${t?t.color:'#f3ecd9'}"/>${extra?`<path d="M0-30A30 30 0 0 1 0 30Z" fill="${extra.color}"/>`:''}
-${t?`${extra?`<g transform="translate(-13 -7) scale(.27)">${t.art}</g><g transform="translate(13 -7) scale(.27)">${extra.art}</g>`:`<g transform="translate(0 -8) scale(.38)">${t.art}</g>`}<text y="26" font-size="21" fill="#22303a" stroke="#ece4d0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${one?1:2}:1</text>`:'<text y="10" font-size="28" fill="#2b2118">3:1</text>'}${shut?'<path d="M-24-24 24 24M24-24-24 24" stroke="#ece4d0" stroke-width="13"/><path d="M-24-24 24 24M24-24-24 24" stroke="#a63c40" stroke-width="7"/>':''}</g></g>`};
+${t?`${extra?`<g transform="translate(-13 -7) scale(.27)">${t.art}</g><g transform="translate(13 -7) scale(.27)">${extra.art}</g>`:`<g transform="translate(0 -8) scale(.38)">${t.art}</g>`}<text y="26" font-size="21" fill="#22303a" stroke="#ece4d0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${one?1:2}:1</text>`:'<g fill="none" stroke="#2b4a5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-22" r="3.5"/><path d="M0-18V2M-7-13H7M-13-7Q-12 2 0 2T13-7"/></g><text y="24" font-size="23" fill="#22303a">3:1</text>'}${shut?'<path d="M-24-24 24 24M24-24-24 24" stroke="#ece4d0" stroke-width="13"/><path d="M-24-24 24 24M24-24-24 24" stroke="#a63c40" stroke-width="7"/>':''}</g></g>`};
 const thiefArt='<g stroke="#ece4d0" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><path d="M-19 40V14Q-19 0 0 0T19 14V40Z" fill="#f0eadb"/><circle cy="-13" r="15" fill="#f0c39a"/></g><path d="M-19 12H19V19H-19ZM-19 26H19V33H-19Z" fill="#1d1f22"/><path d="M-15-15Q-15-31 0-31T15-15Z" fill="#1d1f22"/><path d="M-15-15H15V-6H-15Z" fill="#3a3d42"/><circle cx="-6" cy="-10.5" r="3" fill="#f0eadb"/><circle cx="6" cy="-10.5" r="3" fill="#f0eadb"/>';
 const policeArt='<g stroke="#ece4d0" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><path d="M-19 40V14Q-19 0 0 0T19 14V40Z" fill="#3b5488"/><circle cy="-12" r="15" fill="#f0c39a"/><path d="M-19-28Q0-44 19-28L15-17H-15Z" fill="#3b5488"/></g><path d="M-16-19H16L13-13H-13Z" fill="#22304f"/><circle cy="-26" r="4" fill="#d9b252"/><circle cx="-6" cy="-8" r="2.5" fill="#1d1f22"/><circle cx="6" cy="-8" r="2.5" fill="#1d1f22"/><path d="M9 10l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1Z" fill="#d9b252"/><path d="M-19 31H19V36H-19Z" fill="#22304f"/>';
 const man=(art,i)=>{const {x,y}=CENTER[i],b=i===blank();return `<g class="man" transform="translate(${x+(b?0:47)} ${y+(b?0:22)}) scale(${b?1.05:.88})">${art}</g>`};
-const men=()=>man(thiefArt,st.thief)+(st.police===null?`<g class="man" transform="translate(-385 385) scale(1.05)">${policeArt}</g>`:man(policeArt,st.police));
+const men=()=>man(thiefArt,st.thief)+(st.police===null?'':man(policeArt,st.police));
 const picks=()=>!locked()&&targets().length?targets().map(i=>`<g class="pick" data-h="${i}" tabindex="0" role="button" aria-label="${tileName(i)} altıgeni" transform="translate(${CENTER[i].x} ${CENTER[i].y})"><polygon points="${hex(84)}"/></g>`).join(''):'';
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const die=n=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="3" width="42" height="41" rx="9" fill="#c9b98f"/><rect x="1" y="0" width="42" height="41" rx="9" fill="#ece4d0"/>${(PIPS[n]||[]).map(i=>`<circle cx="${11+i%3*11}" cy="${9.5+Math.floor(i/3)*11}" r="4" fill="#2b2118"/>`).join('')}</svg>`;
 
-// Her malzemenin kendi kabartma deseni: açık kopya sol üstte, koyu kopya sağ altta durur.
+// Her hammaddenin kendi kabartma deseni: açık kopya sol üstte, koyu kopya sağ altta durur.
 const WEAVE={
-  A:[44,40,'<path d="M12 30V10M12 16Q5 15 5 8M12 16Q19 15 19 8M12 24Q5 23 5 16M12 24Q19 23 19 16M34 50V30M34 36Q27 35 27 28M34 36Q41 35 41 28M34 44Q27 43 27 36M34 44Q41 43 41 36M34 10V-10M34-4Q27-5 27-12M34 4Q27 3 27-4M34 4Q41 3 41-4"/>',3],
-  B:[48,22,'<path d="M-12 8Q0-2 12 8T36 8T60 8M-12 19Q0 9 12 19T36 19T60 19"/>',4],
-  C:[38,44,'<g><ellipse cx="10" cy="12" rx="6" ry="8"/><ellipse cx="29" cy="34" rx="6" ry="8"/></g>',3],
-  D:[34,34,'<g><rect x="3" y="3" width="12" height="12" rx="3"/><rect x="20" y="20" width="12" height="12" rx="3"/></g>',3],
-  E:[38,30,'<rect x="4" y="4" width="30" height="22" rx="4"/>',4]};
+  A:[44,48,'<path d="M11 2 4 12H18ZM11 9 2 21H20ZM11 21V25M33 26 26 36H40ZM33 33 24 45H42ZM33 45V49"/>',3],
+  B:[44,30,'<path d="M0 1H44M0 16H44M11 1V16M33 16V31"/>',4],
+  C:[46,40,'<path d="M6 16Q6 9 2 6M10 16V4M14 16Q14 9 18 6M29 36Q29 29 25 26M33 36V24M37 36Q37 29 41 26"/>',3],
+  D:[48,22,'<path d="M-12 8Q0-2 12 8T36 8T60 8M-12 19Q0 9 12 19T36 19T60 19"/>',4],
+  E:[52,46,'<path d="M5 16 11 4 23 5 28 15 20 23 9 22ZM30 38 35 27 46 28 50 37 43 44 33 43Z"/>',3]};
 const weave=Object.entries(WEAVE).map(([k,[w,h,d,sw]])=>`<pattern id="w-${k}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-opacity=".3" transform="translate(-1.4 -1.6)">${d}</g><g stroke="${KINDS[k].dark}" stroke-opacity=".24">${d}</g></g></pattern>`).join('');
 const rim=(()=>{const p=(r,i)=>{const a=Math.PI/3*i;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)},side=f=>f.map(i=>`M${p(95,i)}L${p(95,i+1)}L${p(86,i+1)}L${p(86,i)}Z`).join('');
   return `<path d="${side([3,4,5])}" fill="#fff" opacity=".32"/><path d="${side([0,1,2])}" fill="#1d1a16" opacity=".22"/>`})();
@@ -438,24 +430,24 @@ const tile=(i,k,n,lit)=>{
 <polygon points="${hex(95)}" fill="${t.dark}" opacity=".55" transform="translate(0 5)"/><polygon points="${hex(95)}" fill="${t.color}"/>
 ${t.empty?'':`<polygon points="${hex(95)}" fill="url(#w-${k})"/>`}${rim}
 ${lit?`<polygon class="lit" points="${hex(89)}" fill="none" stroke="#12313b" stroke-width="10"/>`:''}
-${t.empty?'':`<g transform="translate(0 -46) scale(.54)"><g stroke="${t.color}" stroke-width="22" stroke-linejoin="round" paint-order="stroke" aria-hidden="true">${t.art.replace(/ (stroke|stroke-width)="[^"]*"/g,'').replace(/fill="none"/g,'fill="none"')}</g>${t.art}</g><g transform="translate(${st.thief===i||st.police===i?-22:0} 30)"><circle r="43" fill="#f0ead9" stroke="${t.dark}" stroke-width="3.5"/><text y="13" font-size="56" fill="${ink}" stroke="${ink}" stroke-width="2.2">${n}</text><g fill="${ink}">${Array.from({length:d},(_,j)=>`<circle cx="${(j-(d-1)/2)*10}" cy="26" r="3.8"/>`).join('')}</g></g>`}</g>`};
+${t.empty?'':`<g transform="translate(0 -46) scale(.62)"><g stroke="${t.color}" stroke-width="22" stroke-linejoin="round" paint-order="stroke" aria-hidden="true">${t.art.replace(/ (stroke|stroke-width)="[^"]*"/g,'').replace(/fill="none"/g,'fill="none"')}</g>${t.art}</g><g transform="translate(${st.thief===i||st.police===i?-22:0} 30)"><circle r="43" fill="#f0ead9" stroke="${t.dark}" stroke-width="3.5"/><text y="13" font-size="56" fill="${ink}" stroke="${ink}" stroke-width="2.2">${n}</text><g fill="${ink}">${Array.from({length:d},(_,j)=>`<circle cx="${(j-(d-1)/2)*10}" cy="26" r="3.8"/>`).join('')}</g></g>`}</g>`};
 
 // Görsel sözlüğü: ad -> [etiket, çizim]. Çizimler -50..50 alanında; currentColor çevredeki yazı rengidir.
 const ln='fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"',up=(art,k=1.3,y=-6)=>`<g transform="translate(0 ${y}) scale(${k})">${art}</g>`;
 const cardBg='<rect x="-30" y="-44" width="60" height="88" rx="10" fill="#ece4d0" stroke="#22303a" stroke-width="6"/>';
-const oneRoad=(x,y)=>`<path transform="translate(${x} ${y}) rotate(-30)" fill-rule="evenodd" d="M-31-12H31Q37-12 37-6V6Q37 12 31 12H-31Q-37 12-37 6V-6Q-37-12-31-12Z${[-23,-8,8,23].map(c=>`M${c-4} 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z`).join('')}" fill="currentColor"/>`;
+const oneRoad=(x,y)=>`<path transform="translate(${x} ${y}) rotate(-30)" fill-rule="evenodd" d="M-31-12H31Q37-12 37-6V6Q37 12 31 12H-31Q-37 12-37 6V-6Q-37-12-31-12Z${[-21,0,21].map(c=>`M${c-7}-3h14v6h-14Z`).join('')}" fill="currentColor"/>`;
 const PIC={
   star:['Puan','<path d="M0-46 14-15 47-12 22 10 30 43 0 25-30 43-22 10-47-12-14-15Z" fill="#d9b252" stroke="#7a5a00" stroke-width="5" stroke-linejoin="round"/>'],
-  cards:['Eldeki malzeme','<rect x="-40" y="-32" width="46" height="66" rx="8" fill="#a0a5a8" stroke="#22303a" stroke-width="6" transform="rotate(-12)"/><rect x="-10" y="-34" width="46" height="66" rx="8" fill="#a2be7c" stroke="#22303a" stroke-width="6" transform="rotate(10)"/>'],
-  card:['Gizli tarif','<rect x="-35" y="-46" width="70" height="92" rx="11" fill="#574a7d" stroke="#f0eadb" stroke-width="7"/><path d="M-15 22V6A15 15 0 1 1-10-22A14 14 0 0 1 10-22A15 15 0 1 1 15 6V22Z" fill="#f0eadb"/><path d="M-15 15H15" stroke="#574a7d" stroke-width="5"/><path d="M-15 32H15" stroke="#d9b252" stroke-width="7"/>'],
+  cards:['Eldeki hammadde','<rect x="-40" y="-32" width="46" height="66" rx="8" fill="#a0a5a8" stroke="#22303a" stroke-width="6" transform="rotate(-12)"/><rect x="-10" y="-34" width="46" height="66" rx="8" fill="#a2be7c" stroke="#22303a" stroke-width="6" transform="rotate(10)"/>'],
+  card:['Gelişim kartı','<rect x="-35" y="-46" width="70" height="92" rx="11" fill="#574a7d" stroke="#f0eadb" stroke-width="7"/><path d="M0-32 22-8H9V16H-9V-8H-22Z" fill="#f0eadb"/><path d="M-18 30H18" stroke="#d9b252" stroke-width="8"/>'],
   thief:['Hırsız',up(thiefArt)],police:['Polis',up(policeArt)],
-  road:['Bisküvi yolu',oneRoad(0,0)],
-  house:['Kek','<g transform="scale(1.3)"><path d="M-24-1Q-35-2-33-11Q-31-20-20-21Q-16-35 0-35Q16-35 20-21Q31-20 33-11Q35-2 24-1ZM-23 6H23L18 33H-18Z" fill="currentColor"/></g>'],
-  tower:['Katlı pasta','<path d="M-46 14H46V46H-46ZM-29-14H29V8H-29ZM0-52 7-39 21-37 11-28 14-18H-14L-11-28-21-37-7-39Z" fill="currentColor"/>'],
-  road2:['Çifte bisküvi',oneRoad(0,-18)+oneRoad(0,18)],
+  road:['Yol',oneRoad(0,0)],
+  house:['Ev','<path fill-rule="evenodd" d="M-34 42V4H-46L0-42 46 4H34V42ZM-9 42H9V18H-9Z" fill="currentColor"/>'],
+  tower:['Gökdelen','<path fill-rule="evenodd" d="M-32 46V0H-20V-26H-7L0-50 7-26H20V0H32V46ZM-12-18V-8H-3V-18ZM3-18V-8H12V-18ZM-22 8V18H-12V8ZM-5 8V18H5V8ZM12 8V18H22V8ZM-22 26V36H-12V26ZM12 26V36H22V26ZM-6 28V46H6V28Z" fill="currentColor"/>'],
+  road2:['Çifte yol',oneRoad(0,-18)+oneRoad(0,18)],
   mono:['Monopol','<path d="M-26-40V0A26 26 0 0 0 26 0V-40" fill="none" stroke="#a63c40" stroke-width="20"/><path d="M-26-46V-28M26-46V-28" stroke="#c0c8cb" stroke-width="20"/><g fill="currentColor"><circle cx="0" cy="-34" r="7"/><circle cx="0" cy="-12" r="7"/></g>'],
   invent:['İcat','<path d="M-14 22Q-14 10-24 0A32 32 0 1 1 24 0Q14 10 14 22Z" fill="#d9b252" stroke="#7a5a00" stroke-width="5"/><path d="M-13 31H13M-9 42H9" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'],
-  bank:['Kiler','<path fill-rule="evenodd" d="M-28-46H28V-30H-28ZM-34-24H34Q40-24 40-16V38Q40 46 32 46H-32Q-40 46-40 38V-16Q-40-24-34-24ZM-24-4V26H24V-4Z" fill="currentColor"/>'],
+  bank:['Kasa','<path fill-rule="evenodd" d="M-36-42H36Q44-42 44-34V30Q44 38 36 38H30V46H16V38H-16V46H-30V38H-36Q-44 38-44 30V-34Q-44-42-36-42ZM-32-30V26H32V-30ZM0-20A18 18 0 1 0 0 16A18 18 0 1 0 0-20ZM0-9A7 7 0 1 1 0 5A7 7 0 1 1 0-9Z" fill="currentColor"/>'],
   dice:['Zar','<rect x="-40" y="-40" width="80" height="80" rx="16" fill="#ece4d0" stroke="#22303a" stroke-width="6"/><g fill="#22303a"><circle cx="-19" cy="-19" r="8"/><circle cx="19" cy="-19" r="8"/><circle r="8"/><circle cx="-19" cy="19" r="8"/><circle cx="19" cy="19" r="8"/></g>'],
   swap:['Takas',`<path ${ln} d="M-38-16H34L16-34M38 16H-34L-16 34"/>`],
   to:['ok',`<path ${ln} d="M-34 0H32M10-22 32 0 10 22"/>`],
@@ -523,8 +515,8 @@ const draw=()=>{
     +marks.filter(low).join('')
     +Object.entries(st.towns).map(([k,t])=>`<g class="town" transform="${at(k)}${t.t==='tower'?' translate(0 4)':''}"><ellipse cx="3" cy="33" rx="34" ry="8" fill="#000" opacity=".3"/>${halo(t.t,t.p)}${icon(t.t,t.p)}</g>`).join('')+men()+picks()+marks.filter(m=>!low(m)).join('')
     +(st.phase==='over'?`<g><path d="M-420-70H420L390 0 420 70H-420L-390 0Z" fill="${PLAYERS[st.winner].color}" stroke="#ece4d0" stroke-width="8"/><g transform="translate(-240 0) scale(1.15)">${PIC.trophy[1]}</g><text x="50" y="28" font-size="${nm(st.winner).length>7?60:84}" fill="${PLAYERS[st.winner].text}">${nm(st.winner)}</text></g>`:'');
-  $('map').setAttribute('aria-label','Harita, üstten alta: '+st.board.map((k,i)=>KINDS[k].name+(st.nums[i]?' '+st.nums[i]:'')).join(', ')+'. Hırsız: '+tileName(st.thief)+'. Polis: '+(st.police===null?'harita dışında':tileName(st.police))+'. Pazar tezgâhları: '+st.ports.map(k=>k==='*'?'3:1':KINDS[k].name+' 2:1').join(', '));
-  for(const b of $('kinds').children){const k=b.dataset.k,n=bank(k);b.setAttribute('aria-pressed',picked===k);b.setAttribute('aria-label',`Kilerde ${KINDS[k].name}: ${!n?'yok':n<5?'az':n<12?'orta':'çok'}`);b.innerHTML=pile(k,n)}
+  $('map').setAttribute('aria-label','Harita, üstten alta: '+st.board.map((k,i)=>KINDS[k].name+(st.nums[i]?' '+st.nums[i]:'')).join(', ')+'. Hırsız: '+tileName(st.thief)+'. Polis: '+(st.police===null?'harita dışında':tileName(st.police))+'. Limanlar: '+st.ports.map(k=>k==='*'?'3:1':KINDS[k].name+' 2:1').join(', '));
+  for(const b of $('kinds').children){const k=b.dataset.k,n=bank(k);b.setAttribute('aria-pressed',picked===k);b.setAttribute('aria-label',`Kasada ${KINDS[k].name}: ${!n?'yok':n<5?'az':n<12?'orta':'çok'}`);b.innerHTML=pile(k,n)}
   const cell=(n,v,gold)=>`<span${gold?' class="bon"':''}>${pic(n,15)}${v}</span>`;
   $('players').style.gridTemplateColumns=`repeat(${st.off.filter(x=>!x).length},minmax(0,1fr))`;
   $('players').innerHTML=PLAYERS.map((p,i)=>{if(st.off[i])return '';const h=st.players[i];return `<div class="pl${i===st.turn?' on':''}" style="--c:${p.color};--t:${p.text}"><b><i>${nm(i)}</i>${st.phase==='order'?`<span>${pic('dice',18)}${st.rolls[i]??'–'}</span>`:`<span>${pic('star',16)}${points(i)}</span>`}</b><div>${cell('cards',total(i))}${cell('card',cards(i))}${cell('thief',h.thieves,st.army===i)}${cell('road',st.len[i],st.longest===i)}</div></div>`}).join('');
@@ -535,19 +527,19 @@ const draw=()=>{
   $('roll').hidden=st.phase==='setup'||st.phase==='over'||st.rolled;$('roll').disabled=lock||!!toConvert()||!!st.move;
   $('next').hidden=st.phase!=='play'||!st.rolled;$('next').disabled=lock||!active();
   $('hand').innerHTML=RES.map(k=>{const r=rate(k,seen),n=own.hand[k],on=lock?0:dis?n:active();
-    return `<button class="step" id="h-${k}" data-k="${k}"${on?'':' disabled'} aria-label="${KINDS[k].name}: ${n} adet, ${dis?'bırak':`takas et, kiler oranı ${r}:1`}">${chip(k,30)}<span>${n}<small>${dis?pic('down',13):r+':1'}</small></span></button>`}).join('');
-  $('dev').innerHTML=`<button id="draw" aria-label="Gizli tarif çek: ${Object.keys(BUILD.card.cost).map(k=>'1 '+KINDS[k].name).join(', ')}"${!lock&&can('card')&&st.deck.length?'':' disabled'}>${pic('card',34)}<span>${Object.keys(BUILD.card.cost).map(k=>chip(k,20)).join('')}</span></button>`+Object.keys(DEV).filter(k=>own.dev[k]).map(k=>`<button id="d-${k}" data-k="${k}"${!lock&&usable(k)?'':' disabled'} aria-label="${DEV[k].name}, ${own.dev[k]} adet. ${!lock&&waiting(k)||DEV[k].help}">${devPic(k,32)}${own.dev[k]>1?`<span class="many">${own.dev[k]}</span>`:''}${!lock&&waiting(k)?`<span class="wait">${pic('wait',15)}</span>`:''}</button>`).join('');
+    return `<button class="step" id="h-${k}" data-k="${k}"${on?'':' disabled'} aria-label="${KINDS[k].name}: ${n} adet, ${dis?'bırak':`takas et, kasa oranı ${r}:1`}">${chip(k,30)}<span>${n}<small>${dis?pic('down',13):r+':1'}</small></span></button>`}).join('');
+  $('dev').innerHTML=`<button id="draw" aria-label="Gelişim kartı çek: ${Object.keys(BUILD.card.cost).map(k=>'1 '+KINDS[k].name).join(', ')}"${!lock&&can('card')&&st.deck.length?'':' disabled'}>${pic('card',34)}<span>${Object.keys(BUILD.card.cost).map(k=>chip(k,20)).join('')}</span></button>`+Object.keys(DEV).filter(k=>own.dev[k]).map(k=>`<button id="d-${k}" data-k="${k}"${!lock&&usable(k)?'':' disabled'} aria-label="${DEV[k].name}, ${own.dev[k]} adet. ${!lock&&waiting(k)||DEV[k].help}">${devPic(k,32)}${own.dev[k]>1?`<span class="many">${own.dev[k]}</span>`:''}${!lock&&waiting(k)?`<span class="wait">${pic('wait',15)}</span>`:''}</button>`).join('');
   $('choice').innerHTML=lock?'':st.move==='steal'?victims().map(p=>`<button id="c-${p}" data-p="${p}" style="--c:${PLAYERS[p].color};--t:${PLAYERS[p].text}" aria-label="${nm(p)}">${token(p,32)}${pic('cards',26)}${total(p)}</button>`).join('')
     :toConvert()||st.move==='mono'||st.move==='invent'?RES.map(k=>`<button id="c-${k}" data-k="${k}" style="--c:#183d4a;--t:#ece4d0" aria-label="${KINDS[k].name}"${st.move==='invent'&&!bank(k)?' disabled':''}>${chip(k,34)}${toConvert()?'2:1':''}</button>`).join(''):'';
   const free=st.free?.t,hint=st.phase==='over'?`{trophy} ${points(st.winner)} puanla kazandı`
-    :lock?'Oynuyor':armed&&sure(...armed.id.split('|'))?`{${armed.id.split('|')[0]}} Onay için tekrar dokun`:st.offer?'{swap} Cevap bekleniyor':dis?`{bank} ${st.discard[0][1]} malzeme bırak`
-    :st.move==='mono'?'{mono} Toplanacak malzemeyi seç'
-    :st.move==='invent'?`{invent} ${st.free.n} malzeme seç`
-    :st.move==='free'?`{${free==='road'?'road2':free}} ${free==='road'?st.free.n+' bedava yol koy':free==='house'?'Bedava kekini koy':'Bir kekini pasta yap'}`
-    :toConvert()?'{tower} 2:1 olacak malzemeyi seç'
+    :lock?'Oynuyor':armed&&sure(...armed.id.split('|'))?`{${armed.id.split('|')[0]}} Onay için tekrar dokun`:st.offer?'{swap} Cevap bekleniyor':dis?`{bank} ${st.discard[0][1]} hammadde bırak`
+    :st.move==='mono'?'{mono} Toplanacak hammaddeyi seç'
+    :st.move==='invent'?`{invent} ${st.free.n} hammadde seç`
+    :st.move==='free'?`{${free==='road'?'road2':free}} ${free==='road'?st.free.n+' bedava yol koy':free==='house'?'Bedava evini koy':'Bir evini gökdelen yap'}`
+    :toConvert()?'{tower} 2:1 olacak hammaddeyi seç'
     :st.move==='steal'?'{thief} Kimden çalacağını seç'
     :st.phase==='order'?'{dice} Sıra için zar at'
-    :st.phase==='setup'?(setupSpots()[0]==='house'?'{house} Kekini koy':'{road} Yolunu koy')
+    :st.phase==='setup'?(setupSpots()[0]==='house'?'{house} Evini koy':'{road} Yolunu koy')
     :st.move?(st.move==='thief'?'{thief} Hırsızın yeni yerini seç':'{police} Polisin yeni yerini seç'):!st.rolled?'{dice} Zar at':'';
   $('msg').innerHTML=rich(hint,28).replace(/(<\/svg>)(.+)$/s,'$1<span>$2</span>');$('dice').hidden=!!hint&&!lock||!st.dice;
   $('undo').disabled=net?.role==='guest'?!net.undo||lock:!past.length||(!!net&&lock);if(st.offer)$('undo').disabled=true;drawOffer();if(basket){if(lock||!active())shut();else drawDeal()}
@@ -559,10 +551,10 @@ const amounts=x=>{const o={};for(const k of RES){const n=Math.floor(+x?.[k])||0;
 const sum=g=>Object.values(g).reduce((a,n)=>a+n,0),owns=(p,g)=>RES.every(k=>st.players[p].hand[k]>=(g[k]||0)),say2=g=>RES.filter(k=>g[k]).map(k=>`${g[k]} {${k}}`).join(', ');
 const fair=(g,w)=>sum(g)>0&&sum(w)>0&&!RES.some(k=>g[k]&&w[k])&&owns(st.turn,g);
 const shift=(p,g,d)=>{for(const k in g)st.players[p].hand[k]+=d*g[k]};
-// Kilerle: verilen her malzeme kendi oranının katı olmalı. Karşılığında alınabilecek adet; oran tutmuyorsa null.
+// Kasayla: verilen her hammadde kendi oranının katı olmalı. Karşılığında alınabilecek adet; oran tutmuyorsa null.
 const units=g=>Object.keys(g).every(k=>g[k]%rate(k)===0)?Object.keys(g).reduce((a,k)=>a+g[k]/rate(k),0):null;
 const bankSwap=(a,b)=>{const g=amounts(a),w=amounts(b);if(!active()||!fair(g,w)||units(g)!==sum(w)||Object.keys(w).some(k=>bank(k)<w[k]))return;
-  change(()=>{shift(st.turn,g,-1);shift(st.turn,w,1);msg=`{bank} Kilerle takas: ${say2(g)} verdi, ${say2(w)} aldı`})};
+  change(()=>{shift(st.turn,g,-1);shift(st.turn,w,1);msg=`{bank} Kasayla takas: ${say2(g)} verdi, ${say2(w)} aldı`})};
 const trade=(g,k)=>bankSwap({[g]:rate(g)},{[k]:1});
 // Oyunculara: teklif herkese sorulur, ilk kabul eden takası yapar. Süreyi oyunu yürüten cihaz tutar.
 const rivals=()=>[0,1,2,3].filter(p=>p!==st.turn&&!st.off[p]);
@@ -591,10 +583,10 @@ const askTick=()=>{const o=st.offer;if(!o||net?.role==='guest'){ask=null;return}
   for(const p in ask.bots)if(now>=ask.bots[p][1]&&!o.no.includes(+p)){answer(+p,ask.bots[p][0],o.id);if(st.offer!==o)return}
   if(now>=ask.end)settle(null)};
 setInterval(askTick,200);
-const convert=k=>{const v=toConvert();if(v&&RES.includes(k))change(()=>{st.conv[v]=k;msg=`{tower} Tezgâhını 2:1 yaptı: {${k}}`})};
+const convert=k=>{const v=toConvert();if(v&&RES.includes(k))change(()=>{st.conv[v]=k;msg=`{tower} Limanını 2:1 yaptı: {${k}}`})};
 const rob=p=>st.move==='steal'&&victims().includes(p)&&change(()=>{msg=steal(p)},true);
-const drawCard=()=>{if(!can('card')||!st.deck.length)return;change(()=>{const bot=isBot()||!!net;pay('card');const k=st.deck.pop(),h=me();if(k==='point')h.vp++;else{h.dev[k]=(h.dev[k]||0)+1;st.drawn[k]=(st.drawn[k]||0)+1}msg=bot&&k!=='point'?'{card} Gizli tarif çekti':`{card} Gizli tarif çekti: {${k==='road'?'road2':k}} ${DEV[k]?.name||'Ekstra 1 puan'}`},true)};
-const DID={road:'{road} Bisküvi yolu yaptı',house:'{house} Kek yaptı',tower:'{tower} Katlı pasta yaptı'};
+const drawCard=()=>{if(!can('card')||!st.deck.length)return;change(()=>{const bot=isBot()||!!net;pay('card');const k=st.deck.pop(),h=me();if(k==='point')h.vp++;else{h.dev[k]=(h.dev[k]||0)+1;st.drawn[k]=(st.drawn[k]||0)+1}msg=bot&&k!=='point'?'{card} Gelişim kartı çekti':`{card} Gelişim kartı çekti: {${k==='road'?'road2':k}} ${DEV[k]?.name||'Ekstra 1 puan'}`},true)};
+const DID={road:'{road} Yol yaptı',house:'{house} Ev yaptı',tower:'{tower} Gökdelen yaptı'};
 const buildAt=(m,k)=>{if(['road','house','tower'].includes(m)&&can(m)&&places(m).includes(k))change(()=>{pay(m);msg=DID[m];lay(m,k)})};
 const layFree=k=>st.move==='free'&&places(st.free.t).includes(k)&&change(()=>{const t=st.free.t;msg=DID[t];lay(t,k);if(!--st.free.n||!places(t).length)st.move=st.free=null});
 const endTurn=()=>{if(active())change(()=>{do st.turn=(st.turn+1)%4;while(st.off[st.turn]);st.n++;st.rolled=false;st.dice=null;st.played=false;st.drawn={}})};
@@ -618,7 +610,7 @@ const bestRoad=(ks,start)=>{
   if(!ks.length||st.longest===p||st.len[p]+3<goal)return;
   const len={};for(const x of ks){st.roads[x]=p;len[x]=longest(p);delete st.roads[x]}
   const b=top(ks,x=>len[x]);return len[b]>st.len[p]?b:undefined};
-// Zor bot: haritada az bulunan ve pasta ile kart için çok gereken malzemeler daha değerlidir; aynı sayıya yığılmaz.
+// Zor bot: haritada az bulunan ve gökdelen ile kart için çok gereken hammaddeler daha değerlidir; aynı sayıya yığılmaz.
 const wise=(v,inc)=>{
   const need={A:1,B:1.05,C:.95,D:1.25,E:1.3},sup={};st.board.forEach((k,i)=>{sup[k]=(sup[k]||0)+pip(i)});
   const mine=new Set(Object.keys(st.towns).filter(x=>st.towns[x].p===st.turn).flatMap(x=>TILES[x].map(i=>st.nums[i])));
@@ -686,14 +678,14 @@ const shut=()=>{basket=null;undock($('trade'),'trading')};
 const openDeal=k=>{basket={g:{},w:{}};basket[me().hand[k]?'g':'w'][k]=1;dock($('trade'),'trading','hand');drawDeal()};
 const drawDeal=()=>{
   const {g,w}=basket,hand=me().hand;for(const k in g){g[k]=Math.min(g[k],hand[k]);if(!g[k])delete g[k]}
-  const row=(side,o,text,off)=>`<b class="${side==='g'?'minus':'plus'}" aria-hidden="true">${side==='g'?'−':'+'}</b>`+RES.map(k=>`<button type="button" class="${o[k]?'has':''}" data-s="${side}" data-k="${k}" aria-label="${KINDS[k].name} ${side==='g'?`ver, elinde ${hand[k]}, kiler oranı ${rate(k)}:1`:'al'}, seçilen ${o[k]||0}"${off(k)?' disabled':''}>${chip(k,28)}<span>${text(k)}</span></button>`).join('');
+  const row=(side,o,text,off)=>`<b class="${side==='g'?'minus':'plus'}" aria-hidden="true">${side==='g'?'−':'+'}</b>`+RES.map(k=>`<button type="button" class="${o[k]?'has':''}" data-s="${side}" data-k="${k}" aria-label="${KINDS[k].name} ${side==='g'?`ver, elinde ${hand[k]}, kasa oranı ${rate(k)}:1`:'al'}, seçilen ${o[k]||0}"${off(k)?' disabled':''}>${chip(k,28)}<span>${text(k)}</span></button>`).join('');
   $('givers').innerHTML=row('g',g,k=>`${g[k]?g[k]+'/':''}${hand[k]}<small>${rate(k)}:1</small>`,k=>!hand[k]);$('takers').innerHTML=row('w',w,k=>w[k]||'',()=>false);
   const u=units(g),kinds=RES.filter(k=>g[k]),ok=fair(g,w)&&u===sum(w)&&!RES.some(k=>w[k]>bank(k));
   $('tobank').innerHTML=pic('bank',26)+(ok?pic('ok',22):!kinds.length?'':u?'+'+u:rate(kinds.find(k=>g[k]%rate(k)))+':1');
-  $('tobank').setAttribute('aria-label','Kilerle takas'+(ok?'':u&&kinds.length?`, ${u} malzeme alabilirsin`:', oran tutmuyor'));
+  $('tobank').setAttribute('aria-label','Kasayla takas'+(ok?'':u&&kinds.length?`, ${u} hammadde alabilirsin`:', oran tutmuyor'));
   $('toall').innerHTML=rivals().map(p=>token(p,22)).join('')+' ?';$('tobank').disabled=!ok;$('toall').disabled=!fair(g,w)};
 $('trade').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||!basket)return;const {s:side,k}=b.dataset,o=basket[side],z=basket[side==='g'?'w':'g'];
-  o[k]=(o[k]||0)+1;if(o[k]>(side==='g'?me().hand[k]:9))delete o[k];else delete z[k]; // aynı malzeme iki tarafta olamaz
+  o[k]=(o[k]||0)+1;if(o[k]>(side==='g'?me().hand[k]:9))delete o[k];else delete z[k]; // aynı hammadde iki tarafta olamaz
   drawDeal();document.querySelector(`#trade button[data-s="${side}"][data-k="${k}"]`)?.focus()};
 $('tobank').onclick=()=>{const {g,w}=basket;shut();act('bankSwap',g,w)};$('toall').onclick=()=>{const {g,w}=basket;shut();act('propose',g,w)};
 $('nodeal').onclick=shut;$('redeal').onclick=()=>{basket={g:{},w:{}};drawDeal()};
@@ -753,13 +745,13 @@ $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('.sp
 $('next').onclick=()=>{if(!locked())act('endTurn')};
 $('undo').onclick=()=>act('undo');
 $('kinds').innerHTML=RES.map(k=>`<button id="k-${k}" data-k="${k}" ></button>`).join('');
-$('bankh').innerHTML=pic('bank',16)+'Kilerdeki malzemeler<span id="goal" aria-label="Bitiş puanı"></span>';$('undo').innerHTML=pic('undo',26);$('mix').innerHTML=pic('fresh',26);$('roll').innerHTML=pic('dice',34);$('next').innerHTML=pic('next',30);
+$('bankh').innerHTML=pic('bank',16)+'Kasadaki stok<span id="goal" aria-label="Bitiş puanı"></span>';$('undo').innerHTML=pic('undo',26);$('mix').innerHTML=pic('fresh',26);$('roll').innerHTML=pic('dice',34);$('next').innerHTML=pic('next',30);
 const costs=b=>`<span>${Object.entries(BUILD[b].cost).flatMap(([k,n])=>Array(n).fill(chip(k,24))).join('')}</span> `;
-const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['star','Puan',`${st.win} puana ilk ulaşan kazanır. Kek 1, katlı pasta 2.`],['cards','Eldeki malzeme',''],['card','Gizli tarif',costs('card')+'Turda en çok 1 tane oynanır.'],
-  ['road','Bisküvi yolu',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Kek',costs('house')+'Zardan 1 malzeme getirir.'],['tower','Katlı pasta',costs('tower')+'Kekin yerine yapılır, zardan 2 malzeme getirir.'],
-  ['thief','Hırsız',`8 gelince oynar, durduğu yer malzeme vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','6 gelince oynar, altıgeni hırsızdan korur.'],
+const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['star','Puan',`${st.win} puana ilk ulaşan kazanır. Ev 1, gökdelen 2.`],['cards','Eldeki hammadde',''],['card','Gelişim kartı',costs('card')+'Turda en çok 1 tane oynanır.'],
+  ['road','Yol',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Ev',costs('house')+'Zardan 1 hammadde getirir.'],['tower','Gökdelen',costs('tower')+'Evin yerine yapılır, zardan 2 hammadde getirir.'],
+  ['thief','Hırsız',`7 gelince oynar, durduğu yer hammadde vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','Yalnızca kartla oynar. Durduğu altıgene hırsız giremez, hırsızın üstüne giderse onu boş altıgene yollar.'],
   ['mono','Monopol',DEV.mono.help],['invent','İcat',DEV.invent.help],['road2',DEV.road.name,DEV.road.help],
-  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir malzemeye dokun: − sırası verdiklerin, + sırası aldıkların. Kiler 4 aynı malzemeye 1 verir, pazar tezgâhı oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kiler','Yığın alçaldıkça kilerdeki malzeme azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
+  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir hammaddeye dokun: − sırası verdiklerin, + sırası aldıkların. Kasa 4 aynı hammaddeye 1 verir, liman oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kasa','Yığın alçaldıkça kasadaki hammadde azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
   .map(([k,n,t])=>`<dt>${KINDS[k]?chip(k,36):pic(k,36)}</dt><dd><b>${n}</b>${t}</dd>`).join('');
 $('logb').innerHTML='<svg class="i" width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-38-28H-30M-38 0H-30M-38 28H-30M-12-28H38M-12 0H38M-12 28H38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
 $('logb').onclick=()=>{ // en yeni hamle üstte
@@ -800,7 +792,7 @@ const connect=async o=>{net=o;
   const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:150000},await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveBits']),512));
   const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
   if(net!==o)return;
-  const topic='hammaddeharitasi/1/'+[...bits.slice(32,48)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const topic='hammaddeharitasi/2/'+[...bits.slice(32,48)].map(b=>b.toString(16).padStart(2,'0')).join('');
   const seen=new Set(),n=Object.assign(o,{heard:0,started:Date.now()});
   const get=async b=>{let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch{return}
     if(net!==n||!m||typeof m.id!=='string'||m.from===n.cid||seen.has(m.id)||(m.to&&m.to!==n.cid))return;
