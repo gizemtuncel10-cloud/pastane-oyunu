@@ -116,19 +116,19 @@ dialog h2{margin-bottom:12px}dialog button{display:block;width:100%;margin-top:1
 <script>{
 // Hammaddeler: ad, çizim, adet ve renkler yalnızca buradan değişir.
 const KINDS={ // art: -50..50 alanında çizim
-  A:{name:'Odun',count:4,color:'#4a7550',dark:'#1f3a25',art:'<g stroke="#2c1c0e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-30-18H28A12 12 0 0 1 28 6H-30Z" fill="#9a6a42"/><path d="M-38 8H34A13 13 0 0 1 34 34H-38Z" fill="#83562f"/><path d="M-6-6H12M-12 21H16" fill="none"/><circle cx="-28" cy="-6" r="13" fill="#e6cda2"/><circle cx="-30" cy="21" r="14" fill="#e6cda2"/><circle cx="-28" cy="-6" r="4.5" fill="none"/><circle cx="-30" cy="21" r="5" fill="none"/></g>'},
-  B:{name:'Tuğla',count:3,color:'#b4623f',dark:'#4c2314',art:'<g stroke="#4c2314" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-34" width="36" height="20" rx="2" fill="#efb596"/><rect x="-38" y="-12" width="36" height="20" rx="2" fill="#e39c78"/><rect x="2" y="-12" width="36" height="20" rx="2" fill="#efb596"/><rect x="-18" y="10" width="36" height="20" rx="2" fill="#e39c78"/><path d="M-22 10H-46V30H-22ZM22 10H46V30H22Z" fill="#efb596"/></g>'},
-  C:{name:'Koyun',count:4,color:'#a2be7c',dark:'#3f5a24',art:'<g stroke="#33302b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-16 18V36M-2 20V36M14 20V36M26 16V36" stroke-width="8"/><path d="M-22 20C-36 20-38 4-28-1C-32-16-14-24-6-17C0-29 18-28 20-16C34-20 42-4 34 4C40 14 30 23 20 19C12 26 2 26-4 21C-10 26-18 26-22 20Z" fill="#efe9da"/><path d="M-24-14C-32-20-46-14-45-2C-44 8-36 12-29 9C-22 6-20-8-24-14Z" fill="#4a4540"/><path d="M-25-13Q-18-20-14-12" fill="#4a4540"/></g><circle cx="-36" cy="-4" r="3" fill="#efe9da"/>'},
-  D:{name:'Saman',count:4,color:'#dcb954',dark:'#5f4a12',art:'<g stroke="#5f4a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 6L-34-30Q-24-42-16-36Q-10-46 0-44Q10-46 16-36Q24-42 34-30L10 6L26 38H-26Z" fill="#f3e4b0"/><path d="M-6 2-18-30M0 0V-36M6 2 18-30M-5 16-12 36M0 16V36M5 16 12 36" fill="none" stroke-width="4"/><path d="M-14 2H14V14H-14Z" fill="#a9743a"/></g>'},
-  E:{name:'Taş',count:3,color:'#a0a5a8',dark:'#43494d',art:'<g stroke="#3a4045" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 6L-14-24 6-36 24-22 26 8Z" fill="#dfe1df"/><path d="M-44 34L-40 8-22-2-2 10 2 34Z" fill="#c9cdcd"/><path d="M0 34L4 10 24 0 42 12 45 34Z" fill="#dfe1df"/><path d="M-14-24 2-14 6-36M2-14 4 4M-40 8-22 16-2 10M-22 16-20 32M4 10 24 18 42 12M24 18 24 32" fill="none" stroke-width="3.5"/></g>'},
-  X:{name:'Boş',count:1,color:'#d8c7a6',dark:'#94815c',empty:true}
+  A:{name:'Odun',count:4,color:'#1f5236',dark:'#1f3a25',art:'<g stroke="#2c1c0e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-30-18H28A12 12 0 0 1 28 6H-30Z" fill="#9a6a42"/><path d="M-38 8H34A13 13 0 0 1 34 34H-38Z" fill="#83562f"/><path d="M-6-6H12M-12 21H16" fill="none"/><circle cx="-28" cy="-6" r="13" fill="#e6cda2"/><circle cx="-30" cy="21" r="14" fill="#e6cda2"/><circle cx="-28" cy="-6" r="4.5" fill="none"/><circle cx="-30" cy="21" r="5" fill="none"/></g>'},
+  B:{name:'Tuğla',count:3,color:'#ab4629',dark:'#4c2314',art:'<g stroke="#4c2314" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="-18" y="-34" width="36" height="20" rx="2" fill="#efb596"/><rect x="-38" y="-12" width="36" height="20" rx="2" fill="#e39c78"/><rect x="2" y="-12" width="36" height="20" rx="2" fill="#efb596"/><rect x="-18" y="10" width="36" height="20" rx="2" fill="#e39c78"/><path d="M-22 10H-46V30H-22ZM22 10H46V30H22Z" fill="#efb596"/></g>'},
+  C:{name:'Koyun',count:4,color:'#8fc052',dark:'#3f5a24',art:'<g stroke="#33302b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-16 18V36M-2 20V36M14 20V36M26 16V36" stroke-width="8"/><path d="M-22 20C-36 20-38 4-28-1C-32-16-14-24-6-17C0-29 18-28 20-16C34-20 42-4 34 4C40 14 30 23 20 19C12 26 2 26-4 21C-10 26-18 26-22 20Z" fill="#efe9da"/><path d="M-24-14C-32-20-46-14-45-2C-44 8-36 12-29 9C-22 6-20-8-24-14Z" fill="#4a4540"/><path d="M-25-13Q-18-20-14-12" fill="#4a4540"/></g><circle cx="-36" cy="-4" r="3" fill="#efe9da"/>'},
+  D:{name:'Saman',count:4,color:'#e9b535',dark:'#5f4a12',art:'<g stroke="#5f4a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-10 6L-34-30Q-24-42-16-36Q-10-46 0-44Q10-46 16-36Q24-42 34-30L10 6L26 38H-26Z" fill="#f3e4b0"/><path d="M-6 2-18-30M0 0V-36M6 2 18-30M-5 16-12 36M0 16V36M5 16 12 36" fill="none" stroke-width="4"/><path d="M-14 2H14V14H-14Z" fill="#a9743a"/></g>'},
+  E:{name:'Taş',count:3,color:'#868f97',dark:'#43494d',art:'<g stroke="#3a4045" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 6L-14-24 6-36 24-22 26 8Z" fill="#dfe1df"/><path d="M-44 34L-40 8-22-2-2 10 2 34Z" fill="#c9cdcd"/><path d="M0 34L4 10 24 0 42 12 45 34Z" fill="#dfe1df"/><path d="M-14-24 2-14 6-36M2-14 4 4M-40 8-22 16-2 10M-22 16-20 32M4 10 24 18 42 12M24 18 24 32" fill="none" stroke-width="3.5"/></g>'},
+  X:{name:'Boş',count:1,color:'#cdb98d',dark:'#8a7650',empty:true}
 };
 const RES=['A','B','C','D','E'];
 const PLAYERS=[
-  {name:'Lacivert',in:'te',color:'#2b4a8c',text:'#f0eadb',line:'#101d3a'},
-  {name:'Mor',in:'da',color:'#7d4c99',text:'#f0eadb',line:'#2e1a3b'},
-  {name:'Turkuaz',in:'da',color:'#1f8a96',text:'#f0eadb',line:'#0a3238'},
-  {name:'Kahve',in:'de',color:'#54321f',text:'#f0eadb',line:'#22130a'}
+  {name:'Mavi',in:'de',color:'#1f4fc0',text:'#f0eadb',line:'#0b1c49'},
+  {name:'Mor',in:'da',color:'#8a2fb0',text:'#f0eadb',line:'#300d3f'},
+  {name:'Turkuaz',in:'da',color:'#52cbe4',text:'#0b2a33',line:'#0b3a47'},
+  {name:'Turuncu',in:'da',color:'#f27a18',text:'#2b1303',line:'#4d2203'}
 ];
 const BUILD={
   road:{name:'Yol',cost:{A:1,B:1}},
@@ -364,13 +364,13 @@ const setup=k=>st.phase==='setup'&&!toConvert()&&setupSpots()[1].includes(k)&&ch
   if(st.step<2*st.order.length)st.turn=seat();else{st.phase='play';st.turn=st.order[0];st.dice=null;msg=''}
 });
 
-const HALO={road:"M-26-9H26Q31-9 31-4V4Q31 9 26 9H-26Q-31 9-31 4V-4Q-31-9-26-9Z",house:"M-27 32V2H-36L0-35 36 2H27V32Z",tower:"M-28 36V-6H-18V-32H-7L0-60 7-32H18V-6H28V36Z"};
-const halo=(t,p)=>`<path d="${HALO[t]}" fill="none" stroke="#f0eadb" stroke-width="12" stroke-linejoin="round"/>`;
+const HALO={road:"M-31-10H31Q36-10 36-5V5Q36 10 31 10H-31Q-36 10-36 5V-5Q-36-10-31-10Z",house:"M-27 32V2H-36L0-35 36 2H27V32Z",tower:"M-26 34V-8H-16V-30H-6L0-52 6-30H16V-8H26V34Z"};
+const halo=t=>['#17130e" stroke-width="19','#f6f0e0" stroke-width="13'].map(c=>`<path d="${HALO[t]}" fill="none" stroke="${c}" stroke-linejoin="round"/>`).join(''); // açık kuşak ve ince koyu dış çizgi: her karonun üstünde seçilir
 const cream='fill="#ece4d0"';
 const icon=(t,p)=>{const {color:c,line:l}=PLAYERS[p],body=`<path d="${HALO[t]}" fill="${c}" stroke="${l}" stroke-width="5" stroke-linejoin="round"/>`;
-  if(t==='road')return body+`<path d="M-20 0H-9M-5.5 0H5.5M9 0H20" stroke="#ece4d0" stroke-width="5"/>`;
-  if(t==='house')return body+`<path d="M-27 2 0-25 27 2" fill="none" stroke="#ece4d0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-7 32V13H7V32ZM-20 10H-12V19H-20ZM12 10H20V19H12Z" ${cream}/>`;
-  return body+`<path ${cream} d="M-12-26H-3V-18H-12ZM3-26H12V-18H3ZM-12-13H-3V-5H-12ZM3-13H12V-5H3ZM-22 1H-13V9H-22ZM-9 1H-1V9H-9ZM1 1H9V9H1ZM13 1H22V9H13ZM-22 15H-13V23H-22ZM13 15H22V23H13ZM-7 16H7V34H-7Z"/><path d="M0-60 7-32H-7Z" fill="#d9b252" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>`};
+  if(t==='road')return body;
+  if(t==='house')return body+`<path d="M-27 2H27" stroke="${l}" stroke-width="4"/><path d="M-8 32V12H8V32Z" fill="#f6f0e0"/>`;
+  return body+`<path fill="#f6f0e0" d="M-11-24H-2V-14H-11ZM2-24H11V-14H2ZM-20-1H-11V9H-20ZM-5-1H5V9H-5ZM11-1H20V9H11ZM-20 16H-11V26H-20ZM11 16H20V26H11ZM-6 16H6V34H-6Z"/>`};
 const edgeTurn=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
 const edge=k=>{const [a,b]=EDGES[k].map(v=>VERTS[v]);return `translate(${(a.x+b.x)/2} ${(a.y+b.y)/2}) rotate(${edgeTurn(k)})`};
 const at=k=>`translate(${VERTS[k].x} ${VERTS[k].y})`;
@@ -382,11 +382,11 @@ const setupSpots=()=>{
 // İlk dokunuş yeri seçer (✓ görünür), aynı yere ikinci dokunuş yapar.
 let armed=null;
 // Rozet, köşenin yol geçmeyen yanında durur.
-const freeSide=k=>{const [a,b]=EDGES[Object.keys(EDGES).find(e=>EDGES[e].includes(k))].map(v=>VERTS[v]),v=VERTS[k],o=a===v?b:a,right=o.x>v.x;return (Math.abs(o.y-v.y)<1?!right:right)?31:-31};
+const freeSide=k=>{const [a,b]=EDGES[Object.keys(EDGES).find(e=>EDGES[e].includes(k))].map(v=>VERTS[v]),v=VERTS[k],o=a===v?b:a,right=o.x>v.x;return (Math.abs(o.y-v.y)<1?!right:right)?35:-35};
 const badge=(c,d,x=0,y=0,turn=0)=>`<g class="way badge" transform="translate(${x} ${y}) rotate(${turn})" style="fill:none;stroke-dasharray:none"><circle r="17" fill="${c}" stroke="#f0eadb" stroke-width="5"/><g stroke="#f0eadb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${d}</g></g>`;
 const sure=(t,k)=>armed?.id===`${t}|${k}`&&armed.at===st.log.length;
-const spotsOf=(type,ks,dot)=>ks.map((k,i)=>{const c=PLAYERS[st.turn].color,on=sure(type,k),road=type==='road';return `<g class="spot${on?' sure':''}" id="s-${type}-${k}" data-s="${k}" data-t="${type}" tabindex="0" role="button" aria-label="${BUILD[type].name}, yer ${i+1}${on?', onaylamak için tekrar dokun':''}" transform="${road?edge(k):at(k)} scale(${on&&road?1.15:.9})"><circle r="42" fill="transparent"/>`+(road?on?halo('road')+icon('road',st.turn)+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',0,0,-edgeTurn(k)):`<path class="way" d="M-22-8H22V8H-22Z" stroke="${c}"/>`
-  :on?`<g transform="scale(1.11)">${halo(type)}${icon(type,st.turn)}</g>`+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',freeSide(k),-8)
+const spotsOf=(type,ks,dot)=>ks.map((k,i)=>{const c=PLAYERS[st.turn].color,on=sure(type,k),road=type==='road';return `<g class="spot${on?' sure':''}" id="s-${type}-${k}" data-s="${k}" data-t="${type}" tabindex="0" role="button" aria-label="${BUILD[type].name}, yer ${i+1}${on?', onaylamak için tekrar dokun':''}" transform="${road?edge(k):at(k)} scale(${on?1.1:.95})"><circle r="42" fill="transparent"/>`+(road?on?halo('road')+icon('road',st.turn)+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',0,0,-edgeTurn(k)):`<path class="way" d="M-22-8H22V8H-22Z" stroke="${c}"/>`
+  :on?`<g transform="scale(1.05)">${halo(type)}${icon(type,st.turn)}</g>`+badge('#2f6b45','<path d="M-8 0-2 6 8-6"/>',freeSide(k),-8)
   :dot?'<circle class="dot" r="14"/>':type==='tower'?badge(c,'<path d="M-8 0H8M0-8V8"/>',freeSide(k),-8) // ev görünür kalır, yanında artı rozeti
   :`<path class="way new" d="${HALO[type]}" stroke="${c}"/><path d="M-10 0h20m-10-10v20" stroke="${c}" stroke-width="7"/>`)+'</g>'}).join('');
 const spots=()=>{
@@ -407,7 +407,7 @@ const port=(e,i)=>{
   return `<g class="port">${EDGES[e].map(v=>`<path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#5b3a1c" stroke-width="11"/><path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#a98357" stroke-width="11" stroke-dasharray="7 3"/>`).join('')}
 <g transform="translate(${x} ${y}) scale(.95)"><circle r="37" fill="${own?PLAYERS[own.p].color:'#5b3a1c'}"/><circle r="30" fill="${t?t.color:'#f3ecd9'}"/>${extra?`<path d="M0-30A30 30 0 0 1 0 30Z" fill="${extra.color}"/>`:''}
 ${t?`${extra?`<g transform="translate(-13 -7) scale(.27)">${t.art}</g><g transform="translate(13 -7) scale(.27)">${extra.art}</g>`:`<g transform="translate(0 -8) scale(.38)">${t.art}</g>`}<text y="26" font-size="21" fill="#22303a" stroke="#ece4d0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${one?1:2}:1</text>`:'<g fill="none" stroke="#2b4a5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-22" r="3.5"/><path d="M0-18V2M-7-13H7M-13-7Q-12 2 0 2T13-7"/></g><text y="24" font-size="23" fill="#22303a">3:1</text>'}${shut?'<path d="M-24-24 24 24M24-24-24 24" stroke="#ece4d0" stroke-width="13"/><path d="M-24-24 24 24M24-24-24 24" stroke="#a63c40" stroke-width="7"/>':''}</g></g>`};
-const thiefArt='<g stroke="#ece4d0" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><path d="M-19 40V14Q-19 0 0 0T19 14V40Z" fill="#f0eadb"/><circle cy="-13" r="15" fill="#f0c39a"/></g><path d="M-19 12H19V19H-19ZM-19 26H19V33H-19Z" fill="#1d1f22"/><path d="M-15-15Q-15-31 0-31T15-15Z" fill="#1d1f22"/><path d="M-15-15H15V-6H-15Z" fill="#3a3d42"/><circle cx="-6" cy="-10.5" r="3" fill="#f0eadb"/><circle cx="6" cy="-10.5" r="3" fill="#f0eadb"/>';
+const thiefArt='<path d="M-29 42C-31 16-27-2-21-14C-16-32-6-40 0-45C6-40 16-32 21-14C27-2 31 16 29 42Z" fill="#2b2f38" stroke="#f6f0e0" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/><path d="M0-32C12-26 17-12 14-1C8 9-8 9-14-1C-17-12-12-26 0-32Z" fill="#0c0d10"/><path d="M-11-10-2-6Q-5 0-10-4ZM11-10 2-6Q5 0 10-4Z" fill="#f2c44d"/><path d="M-19 7Q0 21 19 7L22 17Q0 31-22 17Z" fill="#a3222e"/><path d="M8 20 19 17 22 34 13 31Z" fill="#a3222e"/><path d="M-12 26-14 42M4 29V42" stroke="#0c0d10" stroke-width="3" stroke-linecap="round"/>';
 const policeArt='<g stroke="#ece4d0" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><path d="M-19 40V14Q-19 0 0 0T19 14V40Z" fill="#3b5488"/><circle cy="-12" r="15" fill="#f0c39a"/><path d="M-19-28Q0-44 19-28L15-17H-15Z" fill="#3b5488"/></g><path d="M-16-19H16L13-13H-13Z" fill="#22304f"/><circle cy="-26" r="4" fill="#d9b252"/><circle cx="-6" cy="-8" r="2.5" fill="#1d1f22"/><circle cx="6" cy="-8" r="2.5" fill="#1d1f22"/><path d="M9 10l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1Z" fill="#d9b252"/><path d="M-19 31H19V36H-19Z" fill="#22304f"/>';
 const man=(art,i)=>{const {x,y}=CENTER[i],b=i===blank();return `<g class="man" transform="translate(${x+(b?0:47)} ${y+(b?0:22)}) scale(${b?1.05:.88})">${art}</g>`};
 const men=()=>man(thiefArt,st.thief)+(st.police===null?'':man(policeArt,st.police));
@@ -422,18 +422,18 @@ const WEAVE={
   C:[46,40,'<path d="M6 16Q6 9 2 6M10 16V4M14 16Q14 9 18 6M29 36Q29 29 25 26M33 36V24M37 36Q37 29 41 26"/>',3],
   D:[48,22,'<path d="M-12 8Q0-2 12 8T36 8T60 8M-12 19Q0 9 12 19T36 19T60 19"/>',4],
   E:[52,46,'<path d="M5 16 11 4 23 5 28 15 20 23 9 22ZM30 38 35 27 46 28 50 37 43 44 33 43Z"/>',3]};
-const weave=Object.entries(WEAVE).map(([k,[w,h,d,sw]])=>`<pattern id="w-${k}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-opacity=".3" transform="translate(-1.4 -1.6)">${d}</g><g stroke="${KINDS[k].dark}" stroke-opacity=".24">${d}</g></g></pattern>`).join('');
-const rim=(()=>{const p=(r,i)=>{const a=Math.PI/3*i;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)},side=f=>f.map(i=>`M${p(95,i)}L${p(95,i+1)}L${p(86,i+1)}L${p(86,i)}Z`).join('');
+const weave=Object.entries(WEAVE).map(([k,[w,h,d,sw]])=>`<pattern id="w-${k}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-opacity=".14" transform="translate(-1.4 -1.6)">${d}</g><g stroke="${KINDS[k].dark}" stroke-opacity=".2">${d}</g></g></pattern>`).join('');
+const rim=(()=>{const p=(r,i)=>{const a=Math.PI/3*i;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)},side=f=>f.map(i=>`M${p(91,i)}L${p(91,i+1)}L${p(84,i+1)}L${p(84,i)}Z`).join('');
   return `<path d="${side([3,4,5])}" fill="#fff" opacity=".32"/><path d="${side([0,1,2])}" fill="#1d1a16" opacity=".22"/>`})();
 // Sayının altındaki noktalar gelme olasılığını gösterir: 2 ve 12 bir, 7 beş nokta.
 const dots=n=>Math.min(5,6-Math.abs(7-n));
 const tile=(i,k,n,lit)=>{
   const t=KINDS[k],{x,y}=CENTER[i],d=n&&dots(n),ink=d===5?'#a8232f':'#2b2118';
   return `<g class="tile${picked&&picked!==k?' dim':''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-<polygon points="${hex(95)}" fill="${t.dark}" opacity=".55" transform="translate(0 5)"/><polygon points="${hex(95)}" fill="${t.color}"/>
-${t.empty?'':`<polygon points="${hex(95)}" fill="url(#w-${k})"/>`}${rim}
-${lit?`<polygon class="lit" points="${hex(89)}" fill="none" stroke="#12313b" stroke-width="10"/>`:''}
-${t.empty?'':`<g transform="translate(0 -46) scale(.62)"><g stroke="${t.color}" stroke-width="22" stroke-linejoin="round" paint-order="stroke" aria-hidden="true">${t.art.replace(/ (stroke|stroke-width)="[^"]*"/g,'').replace(/fill="none"/g,'fill="none"')}</g>${t.art}</g><g transform="translate(${st.thief===i||st.police===i?-22:0} 30)"><circle r="43" fill="#f0ead9" stroke="${t.dark}" stroke-width="3.5"/><text y="13" font-size="56" fill="${ink}" stroke="${ink}" stroke-width="2.2">${n}</text><g fill="${ink}">${Array.from({length:d},(_,j)=>`<circle cx="${(j-(d-1)/2)*10}" cy="26" r="3.8"/>`).join('')}</g></g>`}</g>`};
+<polygon points="${hex(91)}" fill="${t.dark}" opacity=".55" transform="translate(0 5)"/><polygon points="${hex(91)}" fill="${t.color}"/>
+${t.empty?'':`<polygon points="${hex(91)}" fill="url(#w-${k})"/>`}${rim}
+${lit?`<g class="lit" fill="none"><polygon points="${hex(86)}" stroke="#12313b" stroke-width="10"/><polygon points="${hex(79)}" stroke="#fff3cd" stroke-width="6"/></g>`:''}
+${t.empty?'':`<g transform="translate(0 -41) scale(.86)"><g stroke="${t.color}" stroke-width="16" stroke-linejoin="round" paint-order="stroke" aria-hidden="true">${t.art.replace(/ (stroke|stroke-width)="[^"]*"/g,'').replace(/fill="none"/g,'fill="none"')}</g>${t.art}</g><g transform="translate(${st.thief===i||st.police===i?-22:0} 37)"><circle r="37" fill="#f0ead9" stroke="${t.dark}" stroke-width="3.5"/><text y="12" font-size="50" fill="${ink}" stroke="${ink}" stroke-width="2.2">${n}</text><g fill="${ink}">${Array.from({length:d},(_,j)=>`<circle cx="${(j-(d-1)/2)*9}" cy="23" r="3.4"/>`).join('')}</g></g>`}</g>`};
 
 // Görsel sözlüğü: ad -> [etiket, çizim]. Çizimler -50..50 alanında; currentColor çevredeki yazı rengidir.
 const ln='fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"',up=(art,k=1.3,y=-6)=>`<g transform="translate(0 ${y}) scale(${k})">${art}</g>`;
@@ -441,7 +441,7 @@ const cardBg='<rect x="-30" y="-44" width="60" height="88" rx="10" fill="#ece4d0
 const oneRoad=(x,y)=>`<path transform="translate(${x} ${y}) rotate(-30)" fill-rule="evenodd" d="M-31-12H31Q37-12 37-6V6Q37 12 31 12H-31Q-37 12-37 6V-6Q-37-12-31-12Z${[-21,0,21].map(c=>`M${c-7}-3h14v6h-14Z`).join('')}" fill="currentColor"/>`;
 const PIC={
   star:['Puan','<path d="M0-46 14-15 47-12 22 10 30 43 0 25-30 43-22 10-47-12-14-15Z" fill="#d9b252" stroke="#7a5a00" stroke-width="5" stroke-linejoin="round"/>'],
-  cards:['Eldeki hammadde','<rect x="-40" y="-32" width="46" height="66" rx="8" fill="#a0a5a8" stroke="#22303a" stroke-width="6" transform="rotate(-12)"/><rect x="-10" y="-34" width="46" height="66" rx="8" fill="#a2be7c" stroke="#22303a" stroke-width="6" transform="rotate(10)"/>'],
+  cards:['Eldeki hammadde','<rect x="-40" y="-32" width="46" height="66" rx="8" fill="#868f97" stroke="#22303a" stroke-width="6" transform="rotate(-12)"/><rect x="-10" y="-34" width="46" height="66" rx="8" fill="#8fc052" stroke="#22303a" stroke-width="6" transform="rotate(10)"/>'],
   card:['Gelişim kartı','<rect x="-35" y="-46" width="70" height="92" rx="11" fill="#574a7d" stroke="#f0eadb" stroke-width="7"/><path d="M0-32 22-8H9V16H-9V-8H-22Z" fill="#f0eadb"/><path d="M-18 30H18" stroke="#d9b252" stroke-width="8"/>'],
   thief:['Hırsız',up(thiefArt)],police:['Polis',up(policeArt)],
   road:['Yol',oneRoad(0,0)],
@@ -478,9 +478,9 @@ const rich=(t,w=24)=>t.split(/(\{\w+\})/).map(x=>{const m=x.match(/^\{(\w+)\}$/)
   return !m?x.replace(/[&<>]/g,''):/^p\d$/.test(m)?`<span class="nb">${token(+m[1],w-4)} <b>${nm(+m[1])}</b></span>`:/^t\d$/.test(m)?token(+m[1],w-4):RES.includes(m)?`<span class="nb">${chip(m,w)} <b>${KINDS[m].name}</b></span>`:PIC[m]?pic(m,w):''}).join('');
 // Kasadaki miktar sayı yerine yığın yüksekliğiyle görünür: her 2 hammadde bir kat.
 const pile=(k,n)=>{const c=KINDS[k],h=Math.ceil(n/2),face=y=>`M8 ${y}L20 ${y-6}H44L56 ${y}L44 ${y+6}H20Z`,top=n?54-(h-1)*2.6:54;
-  return `<svg viewBox="0 0 64 62" aria-hidden="true">${n?Array.from({length:h},(_,i)=>`<path d="${face(54-i*2.6)}" fill="${c.color}" stroke="${c.dark}" stroke-width="1.4" stroke-linejoin="round"/>`).join(''):`<path d="${face(54)}" fill="none" stroke="${c.color}" stroke-width="2" stroke-dasharray="4 3"/>`}<g transform="translate(32 ${top-13}) scale(.3)"${n?'':' opacity=".4"'}>${c.art}</g></svg>`};
+  return `<svg viewBox="0 0 64 62" aria-hidden="true">${n?Array.from({length:h},(_,i)=>`<path d="${face(54-i*2.6)}" fill="${c.color}" stroke="${k==='A'?'#a9bfa8':c.dark}" stroke-width="1.2" stroke-linejoin="round"/>`).join(''):`<path d="${face(54)}" fill="none" stroke="${c.color}" stroke-width="2" stroke-dasharray="4 3"/>`}<g transform="translate(32 ${top-13}) scale(.3)"${n?'':' opacity=".4"'}>${c.art}</g></svg>`};
 const devPic=(k,w)=>pic(k==='road'?'road2':k,w);
-const chip=(k,w)=>`<svg width="${w}" height="${w*.92}" viewBox="-96 -87 192 174" class="i" role="img" aria-label="${KINDS[k].name}"><polygon points="${hex(95)}" fill="${KINDS[k].color}"/><g transform="scale(1.25)">${KINDS[k].art}</g></svg>`;
+const chip=(k,w)=>`<svg width="${w}" height="${w*.92}" viewBox="-96 -87 192 174" class="i" role="img" aria-label="${KINDS[k].name}"><polygon points="${hex(91)}" fill="${KINDS[k].color}" stroke="#e6d9b8" stroke-width="7"/><g transform="scale(1.25)">${KINDS[k].art}</g></svg>`;
 const BOT_DELAY=1300,ROLL_SPIN=810,ROLL_TIME=1700;let timer,wait=BOT_DELAY;
 let showing=0;
 const toast=(t,p,d)=>{ // önce zarlar yuvarlanır, sonra bilgi kutusu çıkar
@@ -512,11 +512,11 @@ const draw=()=>{
   const sum=st.phase==='play'&&st.rolled?st.dice[0]+st.dice[1]:0;
   const land=(s,c)=>CENTER.map(({x,y})=>`<polygon points="${hex(s)}" fill="${c}" transform="translate(${x} ${y})"/>`).join('');
   const top=m=>m.includes('class="spot sure"'),marks=spots().split(/(?=<g class="spot)/).sort((a,b)=>top(a)-top(b)),low=m=>m.includes('data-t="road"')&&!top(m); // yol işaretleri taşların altında kalır, seçili olan en üstte durur
-  $('map').innerHTML=`<defs>${weave}</defs>`+land(118,'#5a4d3d')+PORT_EDGES.map(port).join('')
+  $('map').innerHTML=`<defs>${weave}</defs>`+land(121,'#6b5433')+land(115,'#e6d9b8')+PORT_EDGES.map(port).join('')
     +CELLS.map((_,i)=>tile(i,st.board[i],st.nums[i],st.nums[i]===sum&&i!==st.thief)).join('')
-    +Object.entries(st.roads).map(([k,p])=>`<g class="road" transform="${edge(k)} scale(1.02 .95)">${halo('road',p)}${icon('road',p)}</g>`).join('')
+    +Object.entries(st.roads).map(([k,p])=>`<g class="road" transform="${edge(k)} scale(.98)">${halo('road')}${icon('road',p)}</g>`).join('')
     +marks.filter(low).join('')
-    +Object.entries(st.towns).map(([k,t])=>`<g class="town" transform="${at(k)}${t.t==='tower'?' translate(0 4)':''}"><ellipse cx="3" cy="33" rx="34" ry="8" fill="#000" opacity=".3"/>${halo(t.t,t.p)}${icon(t.t,t.p)}</g>`).join('')+men()+picks()+marks.filter(m=>!low(m)).join('')
+    +Object.entries(st.towns).map(([k,t])=>`<g class="town" transform="${at(k)}${t.t==='tower'?' translate(0 3)':''} scale(1.15)"><ellipse cx="3" cy="37" rx="36" ry="8" fill="#000" opacity=".3"/>${halo(t.t)}${icon(t.t,t.p)}</g>`).join('')+men()+picks()+marks.filter(m=>!low(m)).join('')
     +(st.phase==='over'?`<g><path d="M-420-70H420L390 0 420 70H-420L-390 0Z" fill="${PLAYERS[st.winner].color}" stroke="#ece4d0" stroke-width="8"/><g transform="translate(-240 0) scale(1.15)">${PIC.trophy[1]}</g><text x="50" y="28" font-size="${nm(st.winner).length>7?60:84}" fill="${PLAYERS[st.winner].text}">${nm(st.winner)}</text></g>`:'');
   $('map').setAttribute('aria-label','Harita, üstten alta: '+st.board.map((k,i)=>KINDS[k].name+(st.nums[i]?' '+st.nums[i]:'')).join(', ')+'. Hırsız: '+tileName(st.thief)+'. Polis: '+(st.police===null?'harita dışında':tileName(st.police))+'. Limanlar: '+st.ports.map(k=>k==='*'?'3:1':KINDS[k].name+' 2:1').join(', '));
   for(const b of $('kinds').children){const k=b.dataset.k,n=bank(k);b.setAttribute('aria-pressed',picked===k);b.setAttribute('aria-label',`Kasada ${KINDS[k].name}: ${!n?'yok':n<5?'az':n<12?'orta':'çok'}`);b.innerHTML=pile(k,n)}
