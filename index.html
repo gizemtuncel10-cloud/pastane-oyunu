@@ -252,7 +252,7 @@ const pay=b=>{for(const [k,n] of Object.entries(BUILD[b].cost))me().hand[k]-=n};
 
 const portAt=v=>PORT_EDGES.findIndex(e=>EDGES[e].includes(v));
 const portTile=i=>SIDES[PORT_EDGES[i]][0].tile;
-// Sırası gelenin 3:1 limantaki, türü henüz seçilmemiş gökdelensı.
+// Sırası gelenin 3:1 limandaki, türü henüz seçilmemiş gökdeleni.
 const toConvert=()=>st.phase==='order'||st.phase==='over'?undefined:Object.keys(st.towns).find(v=>st.towns[v].p===st.turn&&st.towns[v].t==='tower'&&st.ports[portAt(v)]==='*'&&!st.conv[v]);
 // Bir köşedeki yapının limandan sağladığı oranlar: {hammadde: oran}
 const deals=v=>{
@@ -329,13 +329,15 @@ const playDev=k=>{if(!Object.hasOwn(DEV,k)||!me().dev[k]||!usable(k))return;chan
 const pick=k=>{if(!RES.includes(k))return;
   if(st.move==='mono')change(()=>{let n=0;st.players.forEach((h,p)=>{if(p!==st.turn){n+=h.hand[k];h.hand[k]=0}});me().hand[k]+=n;st.move=null;msg=`{mono} Herkesten ${n} {${k}} topladı`});
   else if(st.move==='invent'&&bank(k))change(()=>{me().hand[k]++;msg=`{invent} Kasadan 1 {${k}} aldı`;if(!--st.free.n||!RES.some(bank))st.move=st.free=null})};
+// Hırsızın geldiği altıgendeki limanın durumu: ev varsa kapanır, gökdelen varsa açık kalır.
+const harbour=i=>PORT_EDGES.map((e,j)=>{const v=portTile(j)===i&&EDGES[e].find(v=>st.towns[v]);if(!v)return '';const {p,t}=st.towns[v];return `\n${pt(p)} {${t}} ${t==='house'?'Limanı kapandı':'Limanı açık kaldı'}`}).join('');
 const moveMan=i=>{if(!targets().includes(i))return;const m=st.move,bot=isBot()||auto,who=st.turn;let drawn=false;
   past.push(JSON.stringify(st));st.move=null;
   if(m==='police'){const hit=i===st.thief;st.police=i;if(hit)st.thief=blank();msg=`{police} Polisi taşıdı: ${tileTok(i)}${hit?'\n'+HOME:''}`}
   else if(i===st.police){ // polis altıgeni bir kez korur: hırsız boş altıgene döner, polis haritadan çıkar
     const home=st.thief===blank();st.thief=blank();st.police=null;msg=`{police} Polis korudu: ${tileTok(i)}\n${home?'{thief} Hırsız boş altıgende kaldı':HOME}`}
   else{
-    st.thief=i;msg=`{thief} Hırsızı taşıdı: ${tileTok(i)}`;const vs=victims();
+    st.thief=i;msg=`{thief} Hırsızı taşıdı: ${tileTok(i)}${harbour(i)}`;const vs=victims();
     if(vs.length>1)st.move='steal';
     else if(vs.length){msg+='\n'+steal(vs[0]);drawn=true}
     else if(i!==blank())msg+='\n{cards} Çalınacak hammadde yok'}
@@ -406,7 +408,7 @@ const port=(e,i)=>{
   const shut=own?.t==='house'&&thief,one=own?.t==='tower'&&!thief&&home===st.ports[i];
   return `<g class="port">${EDGES[e].map(v=>`<path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#5b3a1c" stroke-width="11"/><path d="M${x} ${y}L${VERTS[v].x} ${VERTS[v].y}" stroke="#a98357" stroke-width="11" stroke-dasharray="7 3"/>`).join('')}
 <g transform="translate(${x} ${y}) scale(.95)"><circle r="37" fill="${own?PLAYERS[own.p].color:'#5b3a1c'}"/><circle r="30" fill="${t?t.color:'#f3ecd9'}"/>${extra?`<path d="M0-30A30 30 0 0 1 0 30Z" fill="${extra.color}"/>`:''}
-${t?`${extra?`<g transform="translate(-13 -7) scale(.27)">${t.art}</g><g transform="translate(13 -7) scale(.27)">${extra.art}</g>`:`<g transform="translate(0 -8) scale(.38)">${t.art}</g>`}<text y="26" font-size="21" fill="#22303a" stroke="#ece4d0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${one?1:2}:1</text>`:'<g fill="none" stroke="#2b4a5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-22" r="3.5"/><path d="M0-18V2M-7-13H7M-13-7Q-12 2 0 2T13-7"/></g><text y="24" font-size="23" fill="#22303a">3:1</text>'}${shut?'<path d="M-24-24 24 24M24-24-24 24" stroke="#ece4d0" stroke-width="13"/><path d="M-24-24 24 24M24-24-24 24" stroke="#a63c40" stroke-width="7"/>':''}</g></g>`};
+${t?`${extra?`<g transform="translate(-13 -7) scale(.27)">${t.art}</g><g transform="translate(13 -7) scale(.27)">${extra.art}</g>`:`<g transform="translate(0 -8) scale(.38)">${t.art}</g>`}<text y="26" font-size="21" fill="#22303a" stroke="#ece4d0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${one?1:2}:1</text>`:'<g fill="none" stroke="#2b4a5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-22" r="3.5"/><path d="M0-18V2M-7-13H7M-13-7Q-12 2 0 2T13-7"/></g><text y="24" font-size="23" fill="#22303a">3:1</text>'}${shut?'<path d="M-24-24 24 24M24-24-24 24" stroke="#ece4d0" stroke-width="13"/><path d="M-24-24 24 24M24-24-24 24" stroke="#c2202c" stroke-width="9"/>':''}</g></g>`};
 const thiefArt='<path d="M-29 42C-31 16-27-2-21-14C-16-32-6-40 0-45C6-40 16-32 21-14C27-2 31 16 29 42Z" fill="#2b2f38" stroke="#f6f0e0" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/><path d="M0-32C12-26 17-12 14-1C8 9-8 9-14-1C-17-12-12-26 0-32Z" fill="#0c0d10"/><path d="M-11-10-2-6Q-5 0-10-4ZM11-10 2-6Q5 0 10-4Z" fill="#f2c44d"/><path d="M-19 7Q0 21 19 7L22 17Q0 31-22 17Z" fill="#a3222e"/><path d="M8 20 19 17 22 34 13 31Z" fill="#a3222e"/><path d="M-12 26-14 42M4 29V42" stroke="#0c0d10" stroke-width="3" stroke-linecap="round"/>';
 const policeArt='<g stroke="#ece4d0" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><path d="M-19 40V14Q-19 0 0 0T19 14V40Z" fill="#3b5488"/><circle cy="-12" r="15" fill="#f0c39a"/><path d="M-19-28Q0-44 19-28L15-17H-15Z" fill="#3b5488"/></g><path d="M-16-19H16L13-13H-13Z" fill="#22304f"/><circle cy="-26" r="4" fill="#d9b252"/><circle cx="-6" cy="-8" r="2.5" fill="#1d1f22"/><circle cx="6" cy="-8" r="2.5" fill="#1d1f22"/><path d="M9 10l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1Z" fill="#d9b252"/><path d="M-19 31H19V36H-19Z" fill="#22304f"/>';
 const man=(art,i)=>{const {x,y}=CENTER[i],b=i===blank();return `<g class="man" transform="translate(${x+(b?0:47)} ${y+(b?0:22)}) scale(${b?1.05:.88})">${art}</g>`};
@@ -450,6 +452,7 @@ const PIC={
   road2:['Çifte yol',oneRoad(0,-18)+oneRoad(0,18)],
   mono:['Monopol','<path d="M-26-40V0A26 26 0 0 0 26 0V-40" fill="none" stroke="#a63c40" stroke-width="20"/><path d="M-26-46V-28M26-46V-28" stroke="#c0c8cb" stroke-width="20"/><g fill="currentColor"><circle cx="0" cy="-34" r="7"/><circle cx="0" cy="-12" r="7"/></g>'],
   invent:['İcat','<path d="M-14 22Q-14 10-24 0A32 32 0 1 1 24 0Q14 10 14 22Z" fill="#d9b252" stroke="#7a5a00" stroke-width="5"/><path d="M-13 31H13M-9 42H9" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'],
+  port:['Liman',`<path ${ln} d="M0-22V38M-18-10H18M-36 12Q-32 38 0 38T36 12"/><circle cy="-34" r="10" fill="none" stroke="currentColor" stroke-width="9"/>`],
   bank:['Kasa','<path fill-rule="evenodd" d="M-36-42H36Q44-42 44-34V30Q44 38 36 38H30V46H16V38H-16V46H-30V38H-36Q-44 38-44 30V-34Q-44-42-36-42ZM-32-30V26H32V-30ZM0-20A18 18 0 1 0 0 16A18 18 0 1 0 0-20ZM0-9A7 7 0 1 1 0 5A7 7 0 1 1 0-9Z" fill="currentColor"/>'],
   dice:['Zar','<rect x="-40" y="-40" width="80" height="80" rx="16" fill="#ece4d0" stroke="#22303a" stroke-width="6"/><g fill="#22303a"><circle cx="-19" cy="-19" r="8"/><circle cx="19" cy="-19" r="8"/><circle r="8"/><circle cx="-19" cy="19" r="8"/><circle cx="19" cy="19" r="8"/></g>'],
   swap:['Takas',`<path ${ln} d="M-38-16H34L16-34M38 16H-34L-16 34"/>`],
@@ -754,7 +757,7 @@ const helpText=()=>$('helpl').innerHTML=[...RES.map(k=>[k,KINDS[k].name,'']),['s
   ['road','Yol',costs('road')+`En uzun yolu yapan (en az ${MIN_ROAD}) +${BONUS} puan alır, sayısı sarı olur.`],['house','Ev',costs('house')+'Zardan 1 hammadde getirir.'],['tower','Gökdelen',costs('tower')+'Evin yerine yapılır, zardan 2 hammadde getirir.'],
   ['thief','Hırsız',`7 gelince oynar, durduğu yer hammadde vermez. Kartı zardan önce de oynanır.${st.shield?' 2 puanı geçmeyen rakibin yanına konamaz.':''} En çok hırsız kartı oynayan (en az ${MIN_THIEVES}) +${BONUS} puan alır, sayısı sarı olur.`],['police','Polis','Yalnızca kartla oynar. Durduğu altıgeni hırsızdan bir kez korur: hırsız boş altıgene döner, polis haritadan çıkar.'],
   ['mono','Monopol',DEV.mono.help],['invent','İcat',DEV.invent.help],['road2',DEV.road.name,DEV.road.help],
-  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir hammaddeye dokun: − sırası verdiklerin, + sırası aldıkların. Kasa 4 aynı hammaddeye 1 verir, liman oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['bank','Kasa','Yığın alçaldıkça kasadaki hammadde azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
+  ['dice','Noktalar','Sayının altındaki nokta ne kadar çoksa o sayı o kadar sık gelir.'],['plus','Yakınlaştır','Haritayı iki parmağınla da büyütüp kaydırabilirsin.'],['ok','Yapma','İlk dokunuş yeri seçer, aynı yere ikinci dokunuş yapar.'],['swap','Takas','Zardan sonra elindeki bir hammaddeye dokun: − sırası verdiklerin, + sırası aldıkların. Kasa 4 aynı hammaddeye 1 verir, liman oranı düşürür. Oyunculara da sorabilirsin, 5 saniye içinde ilk kabul eden takası yapar.'],['port','Liman','Köşesinde evin veya gökdelenin varsa kasayla 2:1 ya da 3:1 takas yaparsın. Hırsız limanın altıgenine gelirse evin limanı kapanır, takas 4:1 olur. Gökdelenin limanını kapatamaz, yalnızca ek avantajını kaldırır.'],['bank','Kasa','Yığın alçaldıkça kasadaki hammadde azalır.'],['wait','Bekliyor','Kart bu tur oynanamaz.'],['next','Sırayı geçir',''],['undo','Geri al',''],['fresh','Yeni oyun','']]
   .map(([k,n,t])=>`<dt>${KINDS[k]?chip(k,36):pic(k,36)}</dt><dd><b>${n}</b>${t}</dd>`).join('');
 $('logb').innerHTML='<svg class="i" width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-38-28H-30M-38 0H-30M-38 28H-30M-12-28H38M-12 0H38M-12 28H38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>';
 $('logb').onclick=()=>{ // en yeni hamle üstte
